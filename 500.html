@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+
+{% block title %}Erro interno{% endblock %}
+
+{% block content %}
+<h3>⚠️ Erro interno do sistema</h3>
+<p>Ocorreu um erro inesperado.</p>
+<p>Tente novamente ou volte ao início.</p>
+<a href="{{ url_for('pesquisa') }}">🏠 Página inicial</a>
+{% endblock %}
+
+<h2>❌ Erro interno do sistema</h2>
+<p>Ocorreu um erro inesperado. Tente novamente.</p>
+<a href="{{ url_for('pesquisa') }}">⬅ Voltar</a>

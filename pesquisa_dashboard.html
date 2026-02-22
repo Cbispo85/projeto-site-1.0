@@ -1,0 +1,918 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard da Pesquisa - {{ pesquisa.titulo }}</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: #f5f5f5;
+        }
+        
+        .navbar {
+            background: white;
+            padding: 15px 30px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #333;
+        }
+        
+        .logo span {
+            color: #667eea;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+        
+        .nav-links a {
+            color: #666;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: #667eea;
+        }
+        
+        .nav-links a.ativo {
+            color: #667eea;
+            font-weight: 600;
+        }
+        
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .username {
+            color: #333;
+            font-weight: 500;
+        }
+        
+        .logout-btn {
+            background: #f44336;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            text-decoration: none;
+            font-size: 14px;
+        }
+        
+        .logout-btn:hover {
+            background: #d32f2f;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+        
+        .header-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        
+        .header-actions h1 {
+            color: #333;
+            font-size: 28px;
+        }
+        
+        .header-buttons {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        
+        .btn-voltar {
+            background: #6c757d;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 5px;
+            text-decoration: none;
+            transition: background 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .btn-voltar:hover {
+            background: #5a6268;
+        }
+        
+        .btn-editar-pesquisa {
+            background: #ffc107;
+            color: #333;
+            padding: 10px 20px;
+            border-radius: 5px;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            transition: background 0.3s;
+            font-weight: 500;
+        }
+
+        .btn-editar-pesquisa:hover {
+            background: #e0a800;
+            color: #333;
+        }
+
+        .btn-excluir-pesquisa {
+            background: #dc3545;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 5px;
+            border: none;
+            cursor: pointer;
+            transition: background 0.3s;
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .btn-excluir-pesquisa:hover {
+            background: #c82333;
+        }
+        
+        .pesquisa-info {
+            background: white;
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+        }
+        
+        .pesquisa-info h2 {
+            color: #333;
+            margin-bottom: 20px;
+            font-size: 24px;
+            border-bottom: 2px solid #f0f0f0;
+            padding-bottom: 10px;
+        }
+        
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+        
+        .info-item {
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            border-left: 4px solid #667eea;
+        }
+        
+        .info-item .label {
+            font-size: 12px;
+            color: #666;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .info-item .value {
+            font-size: 20px;
+            font-weight: bold;
+            color: #333;
+        }
+        
+        .info-item .value small {
+            font-size: 14px;
+            font-weight: normal;
+            color: #666;
+        }
+        
+        .actions-bar {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            align-items: center;
+            border: 1px solid #e1e1e1;
+        }
+        
+        .btn-primary {
+            background: #28a745;
+            color: white;
+            padding: 12px 25px;
+            border-radius: 5px;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+        
+        .btn-primary:hover {
+            background: #218838;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(40,167,69,0.2);
+        }
+        
+        .btn-success {
+            background: #17a2b8;
+            color: white;
+            padding: 12px 25px;
+            border-radius: 5px;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+        
+        .btn-success:hover {
+            background: #138496;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(23,162,184,0.2);
+        }
+        
+        .btn-relatorio {
+            background: #6c5ce7;
+            color: white;
+            padding: 12px 25px;
+            border-radius: 5px;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+        
+        .btn-relatorio:hover {
+            background: #5a4cd1;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(108,92,231,0.2);
+        }
+        
+        .btn-excel {
+            background: #00b894;
+            color: white;
+            padding: 12px 25px;
+            border-radius: 5px;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+        
+        .btn-excel:hover {
+            background: #00a884;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,184,148,0.2);
+        }
+        
+        .btn-importar {
+            background: #fd79a8;
+            color: white;
+            padding: 12px 25px;
+            border-radius: 5px;
+            border: none;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+        
+        .btn-importar:hover {
+            background: #e84393;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(253,121,168,0.2);
+        }
+        
+        .dropdown {
+            position: relative;
+            display: inline-block;
+        }
+        
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            background: white;
+            min-width: 220px;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.15);
+            z-index: 1000;
+            border-radius: 8px;
+            margin-top: 5px;
+            overflow: hidden;
+        }
+        
+        .dropdown-content a {
+            color: #333;
+            padding: 12px 16px;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-bottom: 1px solid #f0f0f0;
+            transition: background 0.3s;
+        }
+        
+        .dropdown-content a:last-child {
+            border-bottom: none;
+        }
+        
+        .dropdown-content a:hover {
+            background: #f8f9fa;
+            color: #fd79a8;
+        }
+        
+        .dropdown:hover .dropdown-content {
+            display: block;
+        }
+        
+        .tabela-itens {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            overflow-x: auto;
+        }
+        
+        .tabela-itens h3 {
+            color: #333;
+            margin-bottom: 20px;
+            font-size: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .tabela-itens h3 span {
+            background: #667eea;
+            color: white;
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-size: 14px;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        th {
+            background: #f8f9fa;
+            color: #333;
+            font-weight: 600;
+            padding: 15px 12px;
+            text-align: left;
+            border-bottom: 2px solid #e1e1e1;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        td {
+            padding: 15px 12px;
+            border-bottom: 1px solid #e1e1e1;
+            color: #555;
+            vertical-align: middle;
+        }
+        
+        tr:hover {
+            background: #f8f9fa;
+        }
+        
+        .valor {
+            color: #28a745;
+            font-weight: 600;
+        }
+        
+        .badge-cotacao {
+            background: #28a745;
+            color: white;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            display: inline-block;
+        }
+        
+        .badge-sem-cotacao {
+            background: #e1e1e1;
+            color: #666;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            display: inline-block;
+        }
+        
+        .badge-catmat {
+            background: #e1e1e1;
+            color: #333;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-size: 11px;
+            font-family: monospace;
+        }
+        
+        .cotacoes-mini {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+        }
+        
+        .cotacoes-mini span {
+            display: inline-block;
+            background: #e9ecef;
+            padding: 3px 6px;
+            border-radius: 3px;
+            font-size: 10px;
+            white-space: nowrap;
+        }
+        
+        .acoes-container {
+            display: flex;
+            gap: 5px;
+            flex-wrap: wrap;
+        }
+        
+        .btn-consultar {
+            background: #17a2b8;
+            color: white;
+            border: none;
+            padding: 5px 8px;
+            border-radius: 3px;
+            cursor: pointer;
+            font-size: 11px;
+            text-decoration: none;
+            display: inline-block;
+        }
+        
+        .btn-consultar:hover {
+            background: #138496;
+        }
+        
+        .btn-alerta {
+            background: #ffc107;
+            color: #333;
+            border: none;
+            padding: 5px 8px;
+            border-radius: 3px;
+            cursor: pointer;
+            font-size: 11px;
+            text-decoration: none;
+            display: inline-block;
+        }
+        
+        .btn-alerta:hover {
+            background: #e0a800;
+        }
+        
+        .btn-ver-cotacoes {
+            background: #6c757d;
+            color: white;
+            padding: 5px 8px;
+            border-radius: 3px;
+            text-decoration: none;
+            font-size: 11px;
+            display: inline-block;
+        }
+        
+        .btn-ver-cotacoes:hover {
+            background: #5a6268;
+        }
+        
+        .btn-excluir {
+            background: #dc3545;
+            color: white;
+            border: none;
+            padding: 5px 8px;
+            border-radius: 3px;
+            cursor: pointer;
+            font-size: 11px;
+        }
+        
+        .btn-excluir:hover {
+            background: #c82333;
+        }
+        
+        .stats-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 30px;
+            color: white;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+        
+        .stat-item {
+            text-align: center;
+        }
+        
+        .stat-value {
+            font-size: 28px;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        
+        .stat-label {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+        
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: #666;
+        }
+        
+        .empty-state h3 {
+            color: #333;
+            margin-bottom: 15px;
+            font-size: 24px;
+        }
+        
+        .empty-state p {
+            margin-bottom: 20px;
+        }
+        
+        .alert {
+            padding: 15px 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .alert-success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        
+        .alert-danger {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        
+        .alert-warning {
+            background: #fff3cd;
+            color: #856404;
+            border: 1px solid #ffeeba;
+        }
+        
+        @media (max-width: 992px) {
+            .actions-bar {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            
+            .btn-primary, .btn-success, .btn-relatorio, .btn-excel, .btn-importar {
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .dropdown {
+                width: 100%;
+            }
+            
+            .btn-importar {
+                width: 100%;
+            }
+            
+            .dropdown-content {
+                width: 100%;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            table {
+                display: block;
+                overflow-x: auto;
+                white-space: nowrap;
+            }
+            
+            td {
+                white-space: normal;
+                min-width: 150px;
+            }
+            
+            .acoes-container {
+                flex-direction: column;
+            }
+            
+            .btn-consultar, .btn-alerta, .btn-ver-cotacoes, .btn-excluir {
+                width: 100%;
+                text-align: center;
+            }
+            
+            .header-actions {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .stats-card {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">Pesquisa<span>Preços</span></div>
+        <div class="nav-links">
+            <a href="{{ url_for('consulta_mercado') }}">Consulta</a>
+            <a href="{{ url_for('listar_pesquisas') }}" class="ativo">Minhas Pesquisas</a>
+            <a href="{{ url_for('meus_alertas') }}">🔔 Meus Alertas</a>
+            <a href="{{ url_for('verificar_relatorio_page') }}">🔍 Verificar Relatório</a>
+        </div>
+        <div class="user-info">
+            <span class="username">👤 {{ session.username }}</span>
+            <a href="{{ url_for('logout') }}" class="logout-btn">Sair</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <!-- HEADER COM AÇÕES DA PESQUISA -->
+        <div class="header-actions">
+            <h1>📋 {{ pesquisa.titulo }}</h1>
+            <div class="header-buttons">
+                <a href="{{ url_for('editar_pesquisa', pesquisa_id=pesquisa.id) }}" class="btn-editar-pesquisa">
+                    ✏️ Editar Pesquisa
+                </a>
+                <form action="{{ url_for('excluir_pesquisa', pesquisa_id=pesquisa.id) }}" 
+                      method="POST" style="display: inline;" 
+                      onsubmit="return confirm('⚠️ TEM CERTEZA?\n\nEsta pesquisa será excluída permanentemente junto com todos os itens e cotações.')">
+                    <button type="submit" class="btn-excluir-pesquisa">
+                        🗑️ Excluir Pesquisa
+                    </button>
+                </form>
+                <a href="{{ url_for('listar_pesquisas') }}" class="btn-voltar">
+                    ← Voltar
+                </a>
+            </div>
+        </div>
+
+        <!-- MENSAGENS FLASH -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ category }}">
+                        {% if category == 'success' %}✅{% endif %}
+                        {% if category == 'danger' %}❌{% endif %}
+                        {% if category == 'warning' %}⚠️{% endif %}
+                        {% if category == 'info' %}ℹ️{% endif %}
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+        
+        <!-- CARD DE ESTATÍSTICAS -->
+        <div class="stats-card">
+            <div class="stat-item">
+                <div class="stat-value">{{ itens|length }}</div>
+                <div class="stat-label">Total de Itens</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value">{{ itens_cotados }}</div>
+                <div class="stat-label">Itens com Cotações</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value">{{ total_cotacoes }}</div>
+                <div class="stat-label">Total de Cotações</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value">R$ {{ "%.2f"|format(total_estimado) }}</div>
+                <div class="stat-label">Valor Total Estimado</div>
+            </div>
+        </div>
+        
+        <!-- INFORMAÇÕES DA PESQUISA -->
+        <div class="pesquisa-info">
+            <h2>{{ pesquisa.titulo }}</h2>
+            
+            <div class="info-grid">
+                <div class="info-item">
+                    <div class="label">Status</div>
+                    <div class="value">
+                        {% if pesquisa.status == 'EM_ANDAMENTO' %}
+                            ⏳ Em Andamento
+                        {% elif pesquisa.status == 'CONCLUIDA' %}
+                            ✅ Concluída
+                        {% elif pesquisa.status == 'CANCELADA' %}
+                            ❌ Cancelada
+                        {% else %}
+                            {{ pesquisa.status }}
+                        {% endif %}
+                    </div>
+                </div>
+                
+                <div class="info-item">
+                    <div class="label">Data de Criação</div>
+                    <div class="value">{{ pesquisa.data_criacao.strftime('%d/%m/%Y') if pesquisa.data_criacao else '-' }}</div>
+                </div>
+                
+                {% if pesquisa.orgao %}
+                <div class="info-item">
+                    <div class="label">Órgão</div>
+                    <div class="value">{{ pesquisa.orgao }}</div>
+                </div>
+                {% endif %}
+                
+                <div class="info-item">
+                    <div class="label">Total Estimado</div>
+                    <div class="value">R$ {{ "%.2f"|format(total_estimado) }}</div>
+                </div>
+            </div>
+            
+            {% if pesquisa.descricao %}
+            <div style="margin-top: 20px; padding: 15px; background: #f8f9fa; border-radius: 8px;">
+                <strong>Descrição:</strong> {{ pesquisa.descricao }}
+            </div>
+            {% endif %}
+        </div>
+
+        <!-- BARRA DE AÇÕES -->
+        <div class="actions-bar">
+            <a href="{{ url_for('novo_item', pesquisa_id=pesquisa.id) }}" class="btn-primary">
+                ➕ Adicionar Item
+            </a>
+            
+            <div class="dropdown">
+                <button class="btn-importar">
+                    📋 Importar ▼
+                </button>
+                <div class="dropdown-content">
+                    <a href="{{ url_for('importar_tabela', pesquisa_id=pesquisa.id) }}">
+                        📋 Colar Tabela (Ctrl+V)
+                    </a>
+                    <a href="{{ url_for('importar_arquivo', pesquisa_id=pesquisa.id) }}">
+                        📁 Importar Arquivo (Excel/CSV)
+                    </a>
+                </div>
+            </div>
+            
+            <a href="{{ url_for('buscar_todos_itens', pesquisa_id=pesquisa.id) }}" 
+               class="btn-success"
+               onclick="return confirm('Buscar preços para TODOS os itens?\nIsso pode levar alguns segundos.')">
+                🔍 Buscar Todos
+            </a>
+            
+            <a href="{{ url_for('gerar_relatorio', pesquisa_id=pesquisa.id) }}" class="btn-relatorio">
+                📄 Relatório PDF
+            </a>
+            
+            <a href="{{ url_for('exportar_excel', pesquisa_id=pesquisa.id) }}" class="btn-excel">
+                📊 Exportar Excel
+            </a>
+        </div>
+        
+        <!-- TABELA DE ITENS -->
+        <div class="tabela-itens">
+            <h3 style="margin-bottom: 20px;">Itens da Pesquisa</h3>
+            
+            {% if itens %}
+            <table>
+                <thead>
+                    <tr>
+                        <th>Descrição</th>
+                        <th>Quantidade</th>
+                        <th>Unidade</th>
+                        <th>CATMAT</th>
+                        <th>Média (R$)</th>
+                        <th>Cotações</th>
+                        <th>Últimas Cotações</th>
+                        <th>Ações</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in itens %}
+                    <tr>
+                        <td>{{ item.descricao[:50] }}{% if item.descricao|length > 50 %}...{% endif %}</td>
+                        <td>{{ "%.2f"|format(item.quantidade) }}</td>
+                        <td>{{ item.unidade }}</td>
+                        <td>{{ item.catmat or '-' }}</td>
+                        <td class="valor">
+                            {% if item.media_precos and item.media_precos > 0 %}
+                                R$ {{ "%.2f"|format(item.media_precos) }}
+                            {% else %}
+                                -
+                            {% endif %}
+                        </td>
+                        <td>
+                            {% if item.total_cotacoes and item.total_cotacoes > 0 %}
+                                <span class="badge-cotacao">{{ item.total_cotacoes }}</span>
+                            {% else %}
+                                <span class="badge-sem-cotacao">0</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            <div class="cotacoes-mini">
+                                {% if item.ultimas_cotacoes and item.ultimas_cotacoes|length > 0 %}
+                                    {% for cot in item.ultimas_cotacoes %}
+                                        <span title="{{ cot.fornecedor or 'Fornecedor não informado' }}">
+                                            R$ {{ "%.2f"|format(cot.valor) }}
+                                        </span>
+                                    {% endfor %}
+                                {% else %}
+                                    <span style="color: #999;">Nenhuma cotação</span>
+                                {% endif %}
+                            </div>
+                        </td>
+                        <td>
+                            <div class="acoes-container">
+                                <a href="{{ url_for('editar_item', item_id=item.id) }}" 
+                                   class="btn-alerta" 
+                                   style="background: #ffc107;">
+                                    ✏️ Editar
+                                </a>
+                                <a href="{{ url_for('consultar_precos_item', item_id=item.id) }}" 
+                                   class="btn-consultar">
+                                    🔍 Consultar
+                                </a>
+                                <a href="{{ url_for('configurar_alerta', item_id=item.id) }}" 
+                                   class="btn-alerta">
+                                    🔔 Alerta
+                                </a>
+                                {% if item.total_cotacoes and item.total_cotacoes > 0 %}
+                                <a href="{{ url_for('ver_cotacoes_item', item_id=item.id) }}" 
+                                   class="btn-ver-cotacoes">
+                                    📊 Ver
+                                </a>
+                                {% endif %}
+                                <form action="{{ url_for('excluir_item', item_id=item.id) }}" 
+                                      method="POST" style="display: inline;">
+                                    <button type="submit" class="btn-excluir" 
+                                            onclick="return confirm('Excluir este item?\nTodas as cotações associadas também serão removidas.')">
+                                        Excluir
+                                    </button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            {% else %}
+            <div class="empty-state">
+                <h3>📦 Nenhum item adicionado</h3>
+                <p>Comece adicionando itens à sua pesquisa de preços.</p>
+                <a href="{{ url_for('novo_item', pesquisa_id=pesquisa.id) }}" class="btn-primary" style="display: inline-block;">
+                    ➕ Adicionar Primeiro Item
+                </a>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+
+    <script>
+        // Confirmação para exclusão de pesquisa
+        document.querySelectorAll('form[onsubmit]').forEach(form => {
+            form.addEventListener('submit', function(e) {
+                if (!confirm(this.getAttribute('onsubmit').replace('return confirm(', '').replace(')', ''))) {
+                    e.preventDefault();
+                }
+            });
+        });
+    </script>
+</body>
+</html>

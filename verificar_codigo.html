@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verificar Relatório</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 600px;
+            width: 100%;
+        }
+        
+        .card {
+            background: white;
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+            text-align: center;
+        }
+        
+        .logo {
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+        
+        h1 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 28px;
+        }
+        
+        .subtitulo {
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 16px;
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+            text-align: left;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #555;
+            font-weight: 500;
+        }
+        
+        .codigo-input {
+            width: 100%;
+            padding: 15px;
+            font-size: 24px;
+            font-family: monospace;
+            text-align: center;
+            letter-spacing: 4px;
+            border: 2px solid #e1e1e1;
+            border-radius: 5px;
+            transition: border-color 0.3s;
+        }
+        
+        .codigo-input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        
+        .btn-verificar {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 5px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s;
+            width: 100%;
+        }
+        
+        .btn-verificar:hover {
+            background: #5a67d8;
+        }
+        
+        .btn-voltar {
+            background: #6c757d;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: background 0.3s;
+            text-decoration: none;
+            display: inline-block;
+            margin-top: 15px;
+        }
+        
+        .btn-voltar:hover {
+            background: #5a6268;
+        }
+        
+        .info-box {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+            text-align: left;
+        }
+        
+        .info-box h3 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 16px;
+        }
+        
+        .info-box p {
+            color: #666;
+            margin-bottom: 5px;
+            font-size: 14px;
+        }
+        
+        .exemplo {
+            background: #e9ecef;
+            padding: 8px;
+            border-radius: 5px;
+            font-family: monospace;
+            font-size: 14px;
+            text-align: center;
+        }
+        
+        .alert {
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+        }
+        
+        .alert-danger {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        
+        .alert-success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        
+        @media (max-width: 768px) {
+            .card {
+                padding: 20px;
+            }
+            
+            .codigo-input {
+                font-size: 18px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="card">
+            <div class="logo">🔍</div>
+            <h1>Verificar Autenticidade</h1>
+            <p class="subtitulo">Digite o código de verificação do relatório</p>
+            
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    {% for category, message in messages %}
+                        <div class="alert alert-{{ category }}">{{ message }}</div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+            
+            <form method="POST">
+                <div class="form-group">
+                    <label for="codigo">Código de Verificação</label>
+                    <input type="text" 
+                           class="codigo-input" 
+                           id="codigo" 
+                           name="codigo" 
+                           placeholder="XXXX-XXXX"
+                           maxlength="9"
+                           autocomplete="off"
+                           oninput="this.value = this.value.toUpperCase()">
+                </div>
+                
+                <button type="submit" class="btn-verificar">Verificar Código</button>
+            </form>
+            
+            <div class="info-box">
+                <h3>📋 Como obter o código?</h3>
+                <p>O código de verificação está presente no rodapé do relatório PDF, no formato <strong>XXXX-XXXX</strong>.</p>
+                <p>Você também pode escanear o QR Code no relatório para verificar automaticamente.</p>
+                <div class="exemplo">
+                    Exemplo: A1B2-C3D4
+                </div>
+
+                <div style="margin-top: 20px; text-align: center;">
+                    <p style="color: #999; font-size: 12px;">Exemplo de código: <strong>A1B2-C3D4</strong></p>
+                    <a href="{{ url_for('verificar_relatorio', codigo='A1B2-C3D4') }}" style="color: #667eea; font-size: 12px;">Testar com código de exemplo</a>
+                    </div>
+
+
+
+            </div>
+            
+            <a href="{{ url_for('index') }}" class="btn-voltar">← Voltar ao Início</a>
+        </div>
+    </div>
+    
+    <script>
+        // Auto-formatar código enquanto digita
+        document.getElementById('codigo').addEventListener('input', function(e) {
+            let value = e.target.value.replace(/[^A-Z0-9]/g, ''); // Remove caracteres especiais
+            
+            if (value.length > 8) {
+                value = value.slice(0, 8);
+            }
+            
+            if (value.length > 4) {
+                value = value.slice(0, 4) + '-' + value.slice(4);
+            }
+            
+            e.target.value = value;
+        });
+    </script>
+</body>
+</html>

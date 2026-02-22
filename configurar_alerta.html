@@ -1,0 +1,868 @@
+<!-- <!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Configurar Alerta - {{ item.descricao[:30] }}</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: #f5f5f5;
+        }
+        
+        .navbar {
+            background: white;
+            padding: 15px 30px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #333;
+        }
+        
+        .logo span {
+            color: #667eea;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+        
+        .nav-links a {
+            color: #666;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: #667eea;
+        }
+        
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .username {
+            color: #333;
+            font-weight: 500;
+        }
+        
+        .logout-btn {
+            background: #f44336;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            text-decoration: none;
+            font-size: 14px;
+        }
+        
+        .logout-btn:hover {
+            background: #d32f2f;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+        
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .header h1 {
+            color: #333;
+            font-size: 24px;
+        }
+        
+        .btn-voltar {
+            background: #6c757d;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 5px;
+            text-decoration: none;
+            transition: background 0.3s;
+        }
+        
+        .btn-voltar:hover {
+            background: #5a6268;
+        }
+        
+        .item-info {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .item-info h2 {
+            color: #333;
+            margin-bottom: 15px;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            margin-top: 15px;
+        }
+        
+        .stat-card {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 5px;
+            text-align: center;
+        }
+        
+        .stat-card .valor {
+            font-size: 20px;
+            font-weight: bold;
+            color: #28a745;
+        }
+        
+        .stat-card .label {
+            font-size: 12px;
+            color: #666;
+            margin-top: 5px;
+        }
+        
+        .alerta-card {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .alerta-card h3 {
+            color: #333;
+            margin-bottom: 20px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #555;
+            font-weight: 500;
+        }
+        
+        .form-group select,
+        .form-group input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e1e1e1;
+            border-radius: 5px;
+            font-size: 14px;
+            transition: border-color 0.3s;
+        }
+        
+        .form-group select:focus,
+        .form-group input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        
+        .btn-primary {
+            background: #28a745;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 5px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s;
+            width: 100%;
+        }
+        
+        .btn-primary:hover {
+            background: #218838;
+        }
+        
+        .alertas-lista {
+            margin-top: 30px;
+        }
+        
+        .alerta-item {
+            background: #f8f9fa;
+            border-left: 4px solid #17a2b8;
+            padding: 15px;
+            margin-bottom: 10px;
+            border-radius: 5px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .alerta-item.ativo {
+            border-left-color: #28a745;
+        }
+        
+        .alerta-item.inativo {
+            border-left-color: #dc3545;
+            opacity: 0.7;
+        }
+        
+        .alerta-info p {
+            margin: 3px 0;
+        }
+        
+        .alerta-tipo {
+            font-weight: bold;
+            color: #333;
+        }
+        
+        .btn-desativar {
+            background: #dc3545;
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 3px;
+            cursor: pointer;
+            font-size: 12px;
+        }
+        
+        .btn-desativar:hover {
+            background: #c82333;
+        }
+        
+        .alert {
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+        }
+        
+        .alert-success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        
+        .alert-danger {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        
+        .alert-info {
+            background: #d1ecf1;
+            color: #0c5460;
+            border: 1px solid #bee5eb;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">Pesquisa<span>Preços</span></div>
+        <div class="nav-links">
+            <a href="{{ url_for('consulta_mercado') }}">Consulta</a>
+            <a href="{{ url_for('listar_pesquisas') }}">Minhas Pesquisas</a>
+        </div>
+        <div class="user-info">
+            <span class="username">👤 {{ session.username }}</span>
+            <a href="{{ url_for('logout') }}" class="logout-btn">Sair</a>
+        </div>
+    </nav>
+    
+    <div class="container">
+        <div class="header">
+            <h1>🔔 Configurar Alerta de Preço</h1>
+            <a href="{{ url_for('ver_pesquisa', pesquisa_id=pesquisa_id) }}" class="btn-voltar">← Voltar</a>
+        </div>
+        
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ category }}">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+        
+        <div class="item-info">
+            <h2>{{ item.descricao }}</h2>
+            <p><strong>Quantidade:</strong> {{ item.quantidade }} {{ item.unidade }}</p>
+            {% if item.catmat %}
+            <p><strong>CATMAT:</strong> {{ item.catmat }}</p>
+            {% endif %}
+            
+            {% if stats and stats.total > 0 %}
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="valor">{{ stats.total }}</div>
+                    <div class="label">Total Cotações</div>
+                </div>
+                <div class="stat-card">
+                    <div class="valor">R$ {{ "%.2f"|format(stats.media) }}</div>
+                    <div class="label">Média</div>
+                </div>
+                <div class="stat-card">
+                    <div class="valor">R$ {{ "%.2f"|format(stats.menor) }}</div>
+                    <div class="label">Menor</div>
+                </div>
+                <div class="stat-card">
+                    <div class="valor">R$ {{ "%.2f"|format(stats.maior) }}</div>
+                    <div class="label">Maior</div>
+                </div>
+            </div>
+            {% else %}
+            <div class="alert alert-info">
+                Este item ainda não possui cotações. Configure alertas baseados em valor limite.
+            </div>
+            {% endif %}
+        </div>
+        
+        <div class="alerta-card">
+            <h3>Novo Alerta</h3>
+            <form method="POST">
+                <div class="form-group">
+                    <label>Tipo de Alerta</label>
+                    <select name="tipo_alerta" id="tipo_alerta" required onchange="mostrarCampoValor()">
+                        <option value="">Selecione...</option>
+                        <option value="ABAIXO_MEDIA">Abaixo da Média Histórica</option>
+                        <option value="ABAIXO_VALOR">Abaixo de Valor Específico</option>
+                        <option value="ACIMA_VALOR">Acima de Valor Específico</option>
+                    </select>
+                </div>
+                
+                <div class="form-group" id="campo_valor" style="display: none;">
+                    <label>Valor Limite (R$)</label>
+                    -->
+
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Configurar Alerta - {{ item.descricao[:30] }}</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: #f5f5f5;
+        }
+        
+        .navbar {
+            background: white;
+            padding: 15px 30px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #333;
+        }
+        
+        .logo span {
+            color: #667eea;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+        
+        .nav-links a {
+            color: #666;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: #667eea;
+        }
+        
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .username {
+            color: #333;
+            font-weight: 500;
+        }
+        
+        .logout-btn {
+            background: #f44336;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            text-decoration: none;
+            font-size: 14px;
+        }
+        
+        .logout-btn:hover {
+            background: #d32f2f;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+        
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .header h1 {
+            color: #333;
+            font-size: 24px;
+        }
+        
+        .btn-voltar {
+            background: #6c757d;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 5px;
+            text-decoration: none;
+            transition: background 0.3s;
+        }
+        
+        .btn-voltar:hover {
+            background: #5a6268;
+        }
+        
+        .item-info {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .item-info h2 {
+            color: #333;
+            margin-bottom: 15px;
+        }
+        
+        .item-detalhes {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .item-detalhe {
+            padding: 10px;
+            background: #f8f9fa;
+            border-radius: 5px;
+        }
+        
+        .item-detalhe .label {
+            font-size: 12px;
+            color: #666;
+            margin-bottom: 5px;
+        }
+        
+        .item-detalhe .value {
+            font-size: 16px;
+            font-weight: bold;
+            color: #333;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            margin-top: 15px;
+        }
+        
+        .stat-card {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 5px;
+            text-align: center;
+        }
+        
+        .stat-card .valor {
+            font-size: 20px;
+            font-weight: bold;
+            color: #28a745;
+        }
+        
+        .stat-card .label {
+            font-size: 12px;
+            color: #666;
+            margin-top: 5px;
+        }
+        
+        .alerta-card {
+            background: white;
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .alerta-card h3 {
+            color: #333;
+            margin-bottom: 20px;
+            font-size: 20px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #555;
+            font-weight: 500;
+        }
+        
+        .form-group select,
+        .form-group input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e1e1e1;
+            border-radius: 5px;
+            font-size: 14px;
+            transition: border-color 0.3s;
+        }
+        
+        .form-group select:focus,
+        .form-group input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        
+        .form-group small {
+            display: block;
+            margin-top: 5px;
+            color: #999;
+            font-size: 12px;
+        }
+        
+        .btn-primary {
+            background: #28a745;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 5px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s;
+            width: 100%;
+        }
+        
+        .btn-primary:hover {
+            background: #218838;
+        }
+        
+        .btn-secondary {
+            background: #6c757d;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: background 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+        
+        .btn-secondary:hover {
+            background: #5a6268;
+        }
+        
+        .alertas-lista {
+            margin-top: 30px;
+        }
+        
+        .alertas-lista h3 {
+            color: #333;
+            margin-bottom: 15px;
+        }
+        
+        .alerta-item {
+            background: #f8f9fa;
+            border-left: 4px solid #17a2b8;
+            padding: 15px;
+            margin-bottom: 10px;
+            border-radius: 5px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .alerta-item.ativo {
+            border-left-color: #28a745;
+        }
+        
+        .alerta-item.inativo {
+            border-left-color: #dc3545;
+            opacity: 0.7;
+        }
+        
+        .alerta-info p {
+            margin: 3px 0;
+        }
+        
+        .alerta-tipo {
+            font-weight: bold;
+            color: #333;
+        }
+        
+        .btn-desativar {
+            background: #dc3545;
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 3px;
+            cursor: pointer;
+            font-size: 12px;
+        }
+        
+        .btn-desativar:hover {
+            background: #c82333;
+        }
+        
+        .badge {
+            display: inline-block;
+            padding: 3px 8px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: bold;
+        }
+        
+        .badge-success {
+            background: #d4edda;
+            color: #155724;
+        }
+        
+        .badge-warning {
+            background: #fff3cd;
+            color: #856404;
+        }
+        
+        .badge-secondary {
+            background: #e2e3e5;
+            color: #383d41;
+        }
+        
+        .alert {
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+        }
+        
+        .alert-success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        
+        .alert-danger {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        
+        .alert-info {
+            background: #d1ecf1;
+            color: #0c5460;
+            border: 1px solid #bee5eb;
+        }
+        
+        @media (max-width: 768px) {
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">Pesquisa<span>Preços</span></div>
+        <div class="nav-links">
+            <a href="{{ url_for('consulta_mercado') }}">Consulta</a>
+            <a href="{{ url_for('listar_pesquisas') }}">Minhas Pesquisas</a>
+        </div>
+        <div class="user-info">
+            <span class="username">👤 {{ session.username }}</span>
+            <a href="{{ url_for('logout') }}" class="logout-btn">Sair</a>
+        </div>
+    </nav>
+    
+    <div class="container">
+        <div class="header">
+            <h1>🔔 Configurar Alerta de Preço</h1>
+            <a href="{{ url_for('ver_pesquisa', pesquisa_id=pesquisa_id) }}" class="btn-voltar">← Voltar à Pesquisa</a>
+        </div>
+        
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ category }}">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+        
+        <div class="item-info">
+            <h2>📦 {{ item.descricao }}</h2>
+            <div class="item-detalhes">
+                <div class="item-detalhe">
+                    <div class="label">Quantidade</div>
+                    <div class="value">{{ item.quantidade }} {{ item.unidade }}</div>
+                </div>
+                {% if item.catmat %}
+                <div class="item-detalhe">
+                    <div class="label">CATMAT</div>
+                    <div class="value">{{ item.catmat }}</div>
+                </div>
+                {% endif %}
+                <div class="item-detalhe">
+                    <div class="label">Valor Referência</div>
+                    <div class="value">
+                        {% if item.valor_referencia %}
+                            R$ {{ "%.2f"|format(item.valor_referencia) }}
+                        {% else %}
+                            -
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+            
+            {% if stats and stats.total > 0 %}
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="valor">{{ stats.total }}</div>
+                    <div class="label">Cotações</div>
+                </div>
+                <div class="stat-card">
+                    <div class="valor">R$ {{ "%.2f"|format(stats.media) }}</div>
+                    <div class="label">Média</div>
+                </div>
+                <div class="stat-card">
+                    <div class="valor">R$ {{ "%.2f"|format(stats.menor) }}</div>
+                    <div class="label">Menor</div>
+                </div>
+                <div class="stat-card">
+                    <div class="valor">R$ {{ "%.2f"|format(stats.maior) }}</div>
+                    <div class="label">Maior</div>
+                </div>
+            </div>
+            {% else %}
+            <div class="alert alert-info">
+                ℹ️ Este item ainda não possui cotações. Configure alertas baseados em valor limite.
+            </div>
+            {% endif %}
+        </div>
+        
+        <div class="alerta-card">
+            <h3>➕ Novo Alerta</h3>
+            <form method="POST">
+                <div class="form-group">
+                    <label>Tipo de Alerta *</label>
+                    <select name="tipo_alerta" id="tipo_alerta" required onchange="mostrarCampoValor()">
+                        <option value="">Selecione o tipo de alerta</option>
+                        <option value="ABAIXO_MEDIA">🔻 Abaixo da Média Histórica</option>
+                        <option value="ABAIXO_VALOR">📉 Abaixo de Valor Específico</option>
+                        <option value="ACIMA_VALOR">📈 Acima de Valor Específico</option>
+                    </select>
+                </div>
+                
+                <div class="form-group" id="campo_valor" style="display: none;">
+                    <label>Valor Limite (R$)</label>
+                    <input type="number" name="valor_limite" step="0.01" min="0" placeholder="0.00">
+                    <small>Digite o valor que servirá como limite para o alerta</small>
+                </div>
+                
+                <button type="submit" class="btn-primary">🔔 Ativar Alerta</button>
+            </form>
+        </div>
+        
+        {% if alertas %}
+        <div class="alertas-lista">
+            <h3>📋 Seus Alertas para este Item</h3>
+            {% for alerta in alertas %}
+            <div class="alerta-item {% if alerta.ativo %}ativo{% else %}inativo{% endif %}">
+                <div class="alerta-info">
+                    <p class="alerta-tipo">
+                        {% if alerta.tipo_alerta == 'ABAIXO_MEDIA' %}
+                            🔻 Abaixo da Média
+                        {% elif alerta.tipo_alerta == 'ABAIXO_VALOR' %}
+                            📉 Abaixo de R$ {{ "%.2f"|format(alerta.valor_limite) }}
+                        {% elif alerta.tipo_alerta == 'ACIMA_VALOR' %}
+                            📈 Acima de R$ {{ "%.2f"|format(alerta.valor_limite) }}
+                        {% endif %}
+                    </p>
+                    <p>
+                        <span class="badge {% if alerta.ativo %}badge-success{% else %}badge-secondary{% endif %}">
+                            {% if alerta.ativo %}Ativo{% else %}Inativo{% endif %}
+                        </span>
+                        {% if alerta.notificado %}
+                        <span class="badge badge-warning">Notificado</span>
+                        {% endif %}
+                    </p>
+                    <p><small>Criado em: {{ alerta.created_at.strftime('%d/%m/%Y') }}</small></p>
+                </div>
+                {% if alerta.ativo %}
+                <form action="{{ url_for('desativar_alerta', alerta_id=alerta.id) }}" method="POST">
+                    <button type="submit" class="btn-desativar" onclick="return confirm('Desativar este alerta?')">Desativar</button>
+                </form>
+                {% endif %}
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+    </div>
+    
+    <script>
+        function mostrarCampoValor() {
+            const tipo = document.getElementById('tipo_alerta').value;
+            const campoValor = document.getElementById('campo_valor');
+            
+            if (tipo === 'ABAIXO_VALOR' || tipo === 'ACIMA_VALOR') {
+                campoValor.style.display = 'block';
+            } else {
+                campoValor.style.display = 'none';
+            }
+        }
+    </script>
+</body>
+</html>

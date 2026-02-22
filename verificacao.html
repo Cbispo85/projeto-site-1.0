@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Validação de Documento</title>
+    <style>
+        body { font-family: Arial; background: #f5f6f7; }
+        .card {
+            max-width: 600px;
+            margin: 60px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px #ccc;
+        }
+        .ok { color: green; font-size: 20px; }
+        .erro { color: red; font-size: 20px; }
+    </style>
+</head>
+<body>
+<div class="card">
+    {% if valido %}
+        <p class="ok">✔ Documento Válido</p>
+        <p><strong>Chave:</strong> {{ chave }}</p>
+        <p><strong>Gerado em:</strong> {{ data }}</p>
+        <p><strong>Origem:</strong> {{ filtros }}</p>
+    {% else %}
+        <p class="erro">✖ Documento inválido ou inexistente</p>
+    {% endif %}
+</div>
+</body>
+</html>

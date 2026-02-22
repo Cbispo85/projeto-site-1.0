@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Verificação de Documento</title>
+</head>
+<body>
+
+<h2>🔎 Verificação de Autenticidade</h2>
+
+{% if erro %}
+    <p style="color:red;"><strong>{{ erro }}</strong></p>
+{% endif %}
+
+{% if registro %}
+    <p><strong>Status:</strong> Documento VÁLIDO ✅</p>
+    <p><strong>Chave:</strong> {{ registro.chave }}</p>
+    <p><strong>Data de Geração:</strong> {{ registro.data_geracao }}</p>
+    <p><strong>Total de Itens:</strong> {{ registro.total_itens }}</p>
+{% endif %}
+
+<a href="/">⬅ Voltar</a>
+
+</body>
+</html>

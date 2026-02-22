@@ -1,0 +1,47 @@
+<h2>Pesquisa de Preços – Banco de Compras Públicas</h2>
+
+<input id="busca" placeholder="Digite CATMAT ou descrição">
+<button onclick="buscar()">Buscar</button>
+
+<h3>Resultados</h3>
+<table border="1" id="tabela">
+  <tr>
+    <th>Descrição</th>
+    <th>Unidade</th>
+    <th>Preço</th>
+    <th>Órgão</th>
+    <th>Data</th>
+  </tr>
+</table>
+
+<h3>Estatísticas</h3>
+<p>Média: R$ <span id="media"></span></p>
+<p>Mediana: R$ <span id="mediana"></span></p>
+<p>Menor Preço: R$ <span id="menor"></span></p>
+
+<script>
+function buscar() {
+  const q = document.getElementById("busca").value;
+  fetch(`/buscar_precos?q=${q}`)
+    .then(r => r.json())
+    .then(data => {
+      const tabela = document.getElementById("tabela");
+      tabela.innerHTML = tabela.rows[0].outerHTML;
+
+      data.resultados.forEach(r => {
+        tabela.innerHTML += `
+          <tr>
+            <td>${r.descricaoItem}</td>
+            <td>${r.siglaUnidadeFornecimento} ${r.capacidadeUnidadeFornecimento}</td>
+            <td>R$ ${r.precoUnitario}</td>
+            <td>${r.nomeOrgao}</td>
+            <td>${r.dataCompra}</td>
+          </tr>`;
+      });
+
+      document.getElementById("media").innerText = data.estatisticas.media;
+      document.getElementById("mediana").innerText = data.estatisticas.mediana;
+      document.getElementById("menor").innerText = data.estatisticas.menor;
+    });
+}
+</script>

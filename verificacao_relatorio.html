@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verificação de Relatório</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 800px;
+            width: 100%;
+        }
+        
+        .card {
+            background: white;
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+            text-align: center;
+        }
+        
+        .valido {
+            color: #28a745;
+            font-size: 80px;
+            margin-bottom: 20px;
+        }
+        
+        .invalido {
+            color: #dc3545;
+            font-size: 80px;
+            margin-bottom: 20px;
+        }
+        
+        h1 {
+            color: #333;
+            margin-bottom: 20px;
+            font-size: 32px;
+        }
+        
+        .badge {
+            display: inline-block;
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-weight: bold;
+            margin-bottom: 30px;
+        }
+        
+        .badge-success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        
+        .badge-danger {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        
+        .badge-warning {
+            background: #fff3cd;
+            color: #856404;
+            border: 1px solid #ffeeba;
+        }
+        
+        .info-box {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 25px;
+            margin: 20px 0;
+            text-align: left;
+        }
+        
+        .info-item {
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #e1e1e1;
+        }
+        
+        .info-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+        
+        .label {
+            font-size: 12px;
+            color: #666;
+            margin-bottom: 5px;
+        }
+        
+        .value {
+            font-size: 18px;
+            font-weight: bold;
+            color: #333;
+        }
+        
+        .codigo {
+            font-family: monospace;
+            font-size: 24px;
+            font-weight: bold;
+            color: #667eea;
+            background: #e9ecef;
+            padding: 15px;
+            border-radius: 5px;
+            letter-spacing: 2px;
+        }
+        
+        .btn-download {
+            background: #28a745;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 5px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s;
+            text-decoration: none;
+            display: inline-block;
+            margin-top: 20px;
+        }
+        
+        .btn-download:hover {
+            background: #218838;
+        }
+        
+        .btn-voltar {
+            background: #6c757d;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: background 0.3s;
+            text-decoration: none;
+            display: inline-block;
+            margin-top: 20px;
+            margin-left: 10px;
+        }
+        
+        .btn-voltar:hover {
+            background: #5a6268;
+        }
+        
+        .alert {
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+        }
+        
+        .alert-warning {
+            background: #fff3cd;
+            color: #856404;
+            border: 1px solid #ffeeba;
+        }
+        
+        @media (max-width: 768px) {
+            .card {
+                padding: 20px;
+            }
+            
+            .codigo {
+                font-size: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="card">
+            {% if valido %}
+                <div class="valido">✓</div>
+                <h1>Relatório Autêntico</h1>
+                
+                {% if primeira_vez %}
+                    <div class="badge badge-success">PRIMEIRA CONSULTA</div>
+                    <p>Este relatório é autêntico e está sendo verificado pela primeira vez.</p>
+                {% else %}
+                    <div class="badge badge-warning">REVERIFICADO</div>
+                    <p>Este relatório já foi verificado anteriormente.</p>
+                {% endif %}
+                
+                <div class="info-box">
+                    <div class="info-item">
+                        <div class="label">Código de Verificação</div>
+                        <div class="codigo">{{ codigo }}</div>
+                    </div>
+                    
+                    <div class="info-item">
+                        <div class="label">Pesquisa</div>
+                        <div class="value">{{ pesquisa.titulo }}</div>
+                    </div>
+                    
+                    {% if pesquisa.orgao %}
+                    <div class="info-item">
+                        <div class="label">Órgão</div>
+                        <div class="value">{{ pesquisa.orgao }}</div>
+                    </div>
+                    {% endif %}
+                    
+                    <div class="info-item">
+                        <div class="label">Gerado por</div>
+                        <div class="value">{{ pesquisa.username }}</div>
+                    </div>
+                    
+                    <div class="info-item">
+                        <div class="label">Data de Geração</div>
+                        <div class="value">{{ relatorio.data_geracao.strftime('%d/%m/%Y %H:%M') }}</div>
+                    </div>
+                    
+                    {% if relatorio.data_consulta and not primeira_vez %}
+                    <div class="info-item">
+                        <div class="label">Data da Consulta</div>
+                        <div class="value">{{ relatorio.data_consulta.strftime('%d/%m/%Y %H:%M') }}</div>
+                    </div>
+                    
+                    <div class="info-item">
+                        <div class="label">IP da Consulta</div>
+                        <div class="value">{{ relatorio.ip_consulta or 'Não registrado' }}</div>
+                    </div>
+                    {% endif %}
+                </div>
+                
+                <!-- <div>
+                    <a href="{{ url_for('gerar_relatorio', pesquisa_id=pesquisa.id) }}" class="btn-download">
+                        📥 Baixar Relatório Novamente
+                    </a>
+                    <a href="{{ url_for('index') }}" class="btn-voltar">
+                        ← Voltar ao Início
+                    </a>
+                </div> -->
+
+                <div>
+                <a href="{{ url_for('download_relatorio_publico', codigo=codigo) }}" class="btn-download">
+                    📥 Baixar Relatório
+                </a>
+                <a href="{{ url_for('verificar_relatorio_page') }}" class="btn-voltar">
+                    ← Verificar Outro Código
+                </a>
+                </div>
+                
+            {% else %}
+                <div class="invalido">✗</div>
+                <h1>Relatório Inválido</h1>
+                <div class="badge badge-danger">NÃO AUTÊNTICO</div>
+                <p>{{ mensagem }}</p>
+                
+                <div class="alert alert-warning">
+                    <p><strong>Possíveis causas:</strong></p>
+                    <ul style="text-align: left; margin-top: 10px;">
+                        <li>Código de verificação incorreto</li>
+                        <li>Relatório foi revogado</li>
+                        <li>Link foi alterado ou corrompido</li>
+                    </ul>
+                </div>
+                
+                <a href="{{ url_for('index') }}" class="btn-voltar">← Voltar ao Início</a>
+            {% endif %}
+        </div>
+    </div>
+</body>
+</html>

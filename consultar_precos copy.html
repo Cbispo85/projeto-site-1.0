@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Consultar Preços - {{ item.descricao }}</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: #f5f5f5;
+        }
+        
+        .navbar {
+            background: white;
+            padding: 15px 30px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #333;
+        }
+        
+        .logo span {
+            color: #667eea;
+        }
+        
+        .nav-links a {
+            color: #666;
+            text-decoration: none;
+            margin-left: 30px;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: #667eea;
+        }
+        
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .username {
+            color: #333;
+            font-weight: 500;
+        }
+        
+        .logout-btn {
+            background: #f44336;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            text-decoration: none;
+            font-size: 14px;
+        }
+        
+        .logout-btn:hover {
+            background: #d32f2f;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+        
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .header h1 {
+            color: #333;
+            font-size: 24px;
+        }
+        
+        .btn-voltar {
+            background: #6c757d;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 5px;
+            text-decoration: none;
+            transition: background 0.3s;
+        }
+        
+        .btn-voltar:hover {
+            background: #5a6268;
+        }
+        
+        .item-info {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .item-info h2 {
+            color: #333;
+            margin-bottom: 10px;
+        }
+        
+        .item-details {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+        
+        .item-detail {
+            padding: 10px;
+            background: #f8f9fa;
+            border-radius: 5px;
+        }
+        
+        .item-detail .label {
+            font-size: 12px;
+            color: #666;
+            margin-bottom: 5px;
+        }
+        
+        .item-detail .value {
+            font-size: 16px;
+            font-weight: bold;
+            color: #333;
+        }
+        
+        .selection-panel {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            display: none;
+        }
+        
+        .selection-panel.active {
+            display: block;
+        }
+        
+        .selection-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .selection-header h3 {
+            color: #333;
+        }
+        
+        .selection-stats {
+            background: #e8f4fd;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 15px;
+        }
+        
+        .selection-stats p {
+            margin: 5px 0;
+            color: #333;
+        }
+        
+        .selection-actions {
+            display: flex;
+            gap: 10px;
+            justify-content: flex-end;
+        }
+        
+        .btn-primary {
+            background: #28a745;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 5px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        
+        .btn-primary:hover {
+            background: #218838;
+        }
+        
+        .btn-primary:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+        }
+        
+        .btn-secondary {
+            background: #6c757d;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 5px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        
+        .btn-secondary:hover {
+            background: #5a6268;
+        }
+        
+        .btn-success {
+            background: #17a2b8;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 5px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        
+        .btn-success:hover {
+            background: #138496;
+        }
+        
+        .resultados {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            overflow-x: auto;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        th {
+            background: #f8f9fa;
+            color: #333;
+            font-weight: 600;
+            padding: 12px;
+            text-align: left;
+            border-bottom: 2px solid #e1e1e1;
+        }
+        
+        td {
+            padding: 12px;
+            border-bottom: 1px solid #e1e1e1;
+            color: #666;
+        }
+        
+        tr:hover {
+            background: #f8f9fa;
+        }
+        
+        tr.selected {
+            background: #d4edda;
+        }
+        
+        tr.selected:hover {
+            background: #c3e6cb;
+        }
+        
+        .valor {
+            color: #28a745;
+            font-weight: 600;
+        }
+        
+        .checkbox-select {
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+        }
+        
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 40px;
+        }
+        
+        .loading-spinner {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #667eea;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 15px;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .alert {
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+        }
+        
+        .alert-warning {
+            background: #fff3cd;
+            color: #856404;
+            border: 1px solid #ffeeba;
+        }
+        
+        .estatisticas {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .estatistica-card {
+            background: white;
+            border-radius: 5px;
+            padding: 10px;
+            text-align: center;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+        
+        .estatistica-card .label {
+            font-size: 11px;
+            color: #666;
+        }
+        
+        .estatistica-card .value {
+            font-size: 16px;
+            font-weight: bold;
+            color: #333;
+        }
+        
+        .filtros {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+        
+        .filtro-input {
+            flex: 1;
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        
+        .select-all {
+            margin-bottom: 10px;
+            padding: 10px;
+            background: #f8f9fa;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">Pesquisa<span>Preços</span></div>
+        <div class="nav-links">
+            <a href="{{ url_for('consulta_mercado') }}">Consulta</a>
+            <a href="{{ url_for('listar_pesquisas') }}">Minhas Pesquisas</a>
+        </div>
+        <div class="user-info">
+            <span class="username">👤 {{ session.username }}</span>
+            <a href="{{ url_for('logout') }}" class="logout-btn">Sair</a>
+        </div>
+    </nav>
+    
+    <div class="container">
+        <div class="header">
+            <h1>🔍 Consultar Preços: {{ item.descricao[:50] }}{% if item.descricao|length > 50 %}...{% endif %}</h1>
+            <a href="{{ url_for('ver_pesquisa', pesquisa_id=pesquisa_id) }}" class="btn-voltar">← Voltar</a>
+        </div>
+        
+        <div class="item-info">
+            <h2>📦 Detalhes do Item</h2>
+            <div class="item-details">
+                <div class="item-detail">
+                    <div class="label">Descrição Completa</div>
+                    <div class="value">{{ item.descricao }}</div>
+                </div>
+                <div class="item-detail">
+                    <div class="label">Quantidade</div>
+                    <div class="value">{{ item.quantidade }} {{ item.unidade }}</div>
+                </div>
+                {% if item.catmat %}
+                <div class="item-detail">
+                    <div class="label">CATMAT</div>
+                    <div class="value">{{ item.catmat }}</div>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+        
+        <div class="selection-panel" id="selectionPanel">
+            <div class="selection-header">
+                <h3>📋 Preços Selecionados</h3>
+                <span id="selectedCount" class="badge">0 selecionados</span>
+            </div>
+            
+            <div class="selection-stats" id="selectionStats">
+                <p><strong>Média dos selecionados:</strong> R$ <span id="mediaSelecionados">0.00</span></p>
+                <p><strong>Total de selecionados:</strong> <span id="totalSelecionados">0</span></p>
+                <p><strong>Menor selecionado:</strong> R$ <span id="menorSelecionado">0.00</span></p>
+                <p><strong>Maior selecionado:</strong> R$ <span id="maiorSelecionado">0.00</span></p>
+            </div>
+            
+            <div class="selection-actions">
+                <button class="btn-secondary" onclick="limparSelecao()">Limpar Seleção</button>
+                <button class="btn-success" onclick="calcularMedia()">Calcular Média</button>
+                <button class="btn-primary" onclick="salvarPrecos()" id="btnSalvar">Salvar Selecionados</button>
+            </div>
+        </div>
+        
+        <div class="filtros">
+            <input type="text" class="filtro-input" id="filtroFornecedor" placeholder="Filtrar por fornecedor...">
+            <input type="number" class="filtro-input" id="filtroValorMin" placeholder="Valor mínimo">
+            <input type="number" class="filtro-input" id="filtroValorMax" placeholder="Valor máximo">
+        </div>
+        
+        <div class="select-all">
+            <label>
+                <input type="checkbox" id="selectAll" onchange="selecionarTodos()"> 
+                <strong>Selecionar todos os resultados</strong>
+            </label>
+        </div>
+        
+        <div class="loading" id="loading">
+            <div class="loading-spinner"></div>
+            <p>Processando...</p>
+        </div>
+        
+        {% if resultados %}
+        <div class="resultados">
+            <table id="tabelaPrecos">
+                <thead>
+                    <tr>
+                        <th style="width: 40px;">Sel.</th>
+                        <th>Valor (R$)</th>
+                        <th>Fornecedor</th>
+                        <th>Data</th>
+                        <th>Município/UF</th>
+                        <th>Descrição Original</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for preco in resultados %}
+                    <tr data-valor="{{ preco.valor }}" 
+                        data-fornecedor="{{ preco.fornecedor or 'Desconhecido' }}"
+                        data-data="{{ preco.data_compra or '' }}"
+                        data-municipio="{{ preco.municipio or '' }}"
+                        data-estado="{{ preco.estado or '' }}">
+                        <td>
+                            <input type="checkbox" class="checkbox-select preco-checkbox" 
+                                   onchange="atualizarSelecao()"
+                                   data-valor="{{ preco.valor }}"
+                                   data-fornecedor="{{ preco.fornecedor or 'Desconhecido' }}"
+                                   data-data="{{ preco.data_compra or '' }}">
+                        </td>
+                        <td class="valor">R$ {{ "%.2f"|format(preco.valor) }}</td>
+                        <td>{{ preco.fornecedor or 'Desconhecido' }}</td>
+                        <td>{{ preco.data_compra or '-' }}</td>
+                        <td>{{ preco.municipio or '' }}/{{ preco.estado or '' }}</td>
+                        <td>{{ preco.descricao[:50] }}{% if preco.descricao|length > 50 %}...{% endif %}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        
+        <div style="margin-top: 20px; text-align: right;">
+            <p><strong>Total de registros encontrados:</strong> {{ resultados|length }}</p>
+        </div>
+        {% else %}
+        <div class="alert alert-warning">
+            <h3>Nenhum preço encontrado</h3>
+            <p>Não foram encontrados registros no banco de dados para este item.</p>
+            <p>Tente:</p>
+            <ul>
+                <li>Verificar se o CATMAT está correto</li>
+                <li>Simplificar a descrição do item</li>
+                <li>Buscar por termos mais genéricos</li>
+            </ul>
+        </div>
+        {% endif %}
+    </div>
+    
+    <script>
+        let precosSelecionados = [];
+        
+        function atualizarSelecao() {
+            const checkboxes = document.querySelectorAll('.preco-checkbox:checked');
+            precosSelecionados = [];
+            
+            checkboxes.forEach(cb => {
+                precosSelecionados.push({
+                    valor: parseFloat(cb.dataset.valor),
+                    fornecedor: cb.dataset.fornecedor,
+                    data_compra: cb.dataset.data
+                });
+            });
+            
+            // Atualizar contador
+            document.getElementById('selectedCount').innerText = 
+                precosSelecionados.length + ' selecionado' + (precosSelecionados.length !== 1 ? 's' : '');
+            
+            // Mostrar/esconder painel de seleção
+            const panel = document.getElementById('selectionPanel');
+            if (precosSelecionados.length > 0) {
+                panel.classList.add('active');
+                calcularEstatisticasSelecionados();
+            } else {
+                panel.classList.remove('active');
+            }
+            
+            // Destacar linhas selecionadas
+            document.querySelectorAll('tr').forEach(row => {
+                row.classList.remove('selected');
+            });
+            
+            checkboxes.forEach(cb => {
+                cb.closest('tr').classList.add('selected');
+            });
+        }
+        
+        function calcularEstatisticasSelecionados() {
+            if (precosSelecionados.length === 0) return;
+            
+            const valores = precosSelecionados.map(p => p.valor);
+            const media = valores.reduce((a, b) => a + b, 0) / valores.length;
+            const menor = Math.min(...valores);
+            const maior = Math.max(...valores);
+            
+            document.getElementById('mediaSelecionados').innerText = media.toFixed(2);
+            document.getElementById('totalSelecionados').innerText = valores.length;
+            document.getElementById('menorSelecionado').innerText = menor.toFixed(2);
+            document.getElementById('maiorSelecionado').innerText = maior.toFixed(2);
+        }
+        
+        function limparSelecao() {
+            document.querySelectorAll('.preco-checkbox').forEach(cb => {
+                cb.checked = false;
+            });
+            document.getElementById('selectAll').checked = false;
+            atualizarSelecao();
+        }
+        
+        function selecionarTodos() {
+            const selectAll = document.getElementById('selectAll');
+            document.querySelectorAll('.preco-checkbox').forEach(cb => {
+                cb.checked = selectAll.checked;
+            });
+            atualizarSelecao();
+        }
+        
+        function calcularMedia() {
+            if (precosSelecionados.length === 0) {
+                alert('Selecione pelo menos um preço');
+                return;
+            }
+            
+            const valores = precosSelecionados.map(p => p.valor);
+            const media = valores.reduce((a, b) => a + b, 0) / valores.length;
+            
+            alert(`📊 Média dos ${valores.length} preços selecionados: R$ ${media.toFixed(2)}`);
+        }
+        
+        async function salvarPrecos() {
+            if (precosSelecionados.length === 0) {
+                alert('Selecione pelo menos um preço para salvar');
+                return;
+            }
+            
+            if (!confirm(`Salvar ${precosSelecionados.length} preço(s) selecionado(s)?`)) {
+                return;
+            }
+            
+            const btnSalvar = document.getElementById('btnSalvar');
+            const loading = document.getElementById('loading');
+            
+            btnSalvar.disabled = true;
+            loading.style.display = 'block';
+            
+            try {
+                const response = await fetch(`/item/{{ item.id }}/salvar-precos-selecionados`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        precos: precosSelecionados
+                    })
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    alert(`✅ Preços salvos com sucesso!\n\n📊 Média: R$ ${data.media}\n📦 Total: ${data.total} preços`);
+                    window.location.href = '/pesquisa/{{ pesquisa_id }}';
+                } else {
+                    alert('Erro: ' + data.error);
+                }
+            } catch (error) {
+                alert('Erro ao salvar: ' + error);
+            } finally {
+                btnSalvar.disabled = false;
+                loading.style.display = 'none';
+            }
+        }
+        
+        // Filtros
+        document.getElementById('filtroFornecedor').addEventListener('input', filtrar);
+        document.getElementById('filtroValorMin').addEventListener('input', filtrar);
+        document.getElementById('filtroValorMax').addEventListener('input', filtrar);
+        
+        function filtrar() {
+            const fornecedor = document.getElementById('filtroFornecedor').value.toLowerCase();
+            const valorMin = parseFloat(document.getElementById('filtroValorMin').value) || 0;
+            const valorMax = parseFloat(document.getElementById('filtroValorMax').value) || Infinity;
+            
+            const linhas = document.querySelectorAll('#tabelaPrecos tbody tr');
+            
+            linhas.forEach(linha => {
+                const valor = parseFloat(linha.dataset.valor);
+                const fornecedorLinha = (linha.dataset.fornecedor || '').toLowerCase();
+                
+                const matchFornecedor = fornecedor === '' || fornecedorLinha.includes(fornecedor);
+                const matchValor = valor >= valorMin && valor <= valorMax;
+                
+                if (matchFornecedor && matchValor) {
+                    linha.style.display = '';
+                } else {
+                    linha.style.display = 'none';
+                }
+            });
+        }
+    </script>
+</body>
+</html>

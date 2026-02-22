@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minhas Pesquisas</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: #f5f5f5;
+        }
+        
+        .navbar {
+            background: white;
+            padding: 15px 30px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #333;
+        }
+        
+        .logo span {
+            color: #667eea;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+        
+        .nav-links a {
+            color: #666;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: #667eea;
+        }
+        
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .username {
+            color: #333;
+            font-weight: 500;
+        }
+        
+        .logout-btn {
+            background: #f44336;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            text-decoration: none;
+            font-size: 14px;
+        }
+        
+        .logout-btn:hover {
+            background: #d32f2f;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+        
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+        
+        .header h1 {
+            color: #333;
+        }
+        
+        .btn-novo {
+            background: #28a745;
+            color: white;
+            padding: 12px 25px;
+            border-radius: 5px;
+            text-decoration: none;
+            transition: background 0.3s;
+        }
+        
+        .btn-novo:hover {
+            background: #218838;
+        }
+        
+        .pesquisas-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        
+        .pesquisa-card {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+        
+        .pesquisa-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+        }
+        
+        .pesquisa-titulo {
+            color: #333;
+            margin-bottom: 10px;
+        }
+        
+        .pesquisa-status {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 15px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+        
+        .status-EM_ANDAMENTO {
+            background: #fff3cd;
+            color: #856404;
+        }
+        
+        .status-FINALIZADA {
+            background: #d4edda;
+            color: #155724;
+        }
+        
+        .pesquisa-info {
+            color: #666;
+            margin-bottom: 15px;
+        }
+        
+        .pesquisa-info p {
+            margin: 5px 0;
+        }
+        
+        .pesquisa-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 15px;
+        }
+        
+        .btn-ver {
+            background: #667eea;
+            color: white;
+            padding: 8px 15px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-size: 14px;
+        }
+        
+        .btn-ver:hover {
+            background: #5a67d8;
+        }
+        
+        .pesquisa-data {
+            color: #999;
+            font-size: 12px;
+        }
+        
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            background: white;
+            border-radius: 10px;
+            grid-column: 1 / -1;
+        }
+        
+        .empty-state h2 {
+            color: #333;
+            margin-bottom: 15px;
+        }
+        
+        .empty-state p {
+            color: #666;
+            margin-bottom: 30px;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">Pesquisa<span>Preços</span></div>
+        <div class="nav-links">
+            <a href="{{ url_for('consulta_mercado') }}">Consulta</a>
+            <a href="{{ url_for('listar_pesquisas') }}">Minhas Pesquisas</a>
+        </div>
+        <div class="user-info">
+            <span class="username">👤 {{ session.username }}</span>
+            <a href="{{ url_for('logout') }}" class="logout-btn">Sair</a>
+        </div>
+    </nav>
+    
+    <div class="container">
+        <div class="header">
+            <h1>📊 Minhas Pesquisas</h1>
+            <a href="{{ url_for('nova_pesquisa') }}" class="btn-novo">+ Nova Pesquisa</a>
+        </div>
+        
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ category }}">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+        
+        <div class="pesquisas-grid">
+            {% if pesquisas %}
+                {% for pesquisa in pesquisas %}
+                <div class="pesquisa-card">
+                    <h3 class="pesquisa-titulo">{{ pesquisa.titulo }}</h3>
+                    <span class="pesquisa-status status-{{ pesquisa.status }}">{{ pesquisa.status.replace('_', ' ') }}</span>
+                    
+                    <div class="pesquisa-info">
+                        <p><strong>Itens:</strong> {{ pesquisa.total_itens or 0 }}</p>
+                        <p><strong>Cotados:</strong> {{ pesquisa.itens_cotados or 0 }}</p>
+                        {% if pesquisa.orgao %}
+                        <p><strong>Órgão:</strong> {{ pesquisa.orgao }}</p>
+                        {% endif %}
+                    </div>
+                    
+                    <div class="pesquisa-footer">
+                        <a href="{{ url_for('ver_pesquisa', pesquisa_id=pesquisa.id) }}" class="btn-ver">Ver Detalhes</a>
+                        <span class="pesquisa-data">{{ pesquisa.data_criacao.strftime('%d/%m/%Y') }}</span>
+                    </div>
+                </div>
+                {% endfor %}
+            {% else %}
+            <div class="empty-state">
+                <h2>Nenhuma pesquisa encontrada</h2>
+                <p>Comece criando sua primeira pesquisa de preços!</p>
+                <a href="{{ url_for('nova_pesquisa') }}" class="btn-novo">+ Criar Nova Pesquisa</a>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</body>
+</html>

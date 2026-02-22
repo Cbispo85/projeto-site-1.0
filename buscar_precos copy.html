@@ -1,0 +1,51 @@
+<h3>Item: {{ item.descricao_item }}</h3>
+
+<form method="post">
+    <input type="text" name="termo" placeholder="Buscar descrição">
+    <button type="submit">Buscar</button>
+</form>
+
+<form method="post" action="{{ url_for('salvar_precos', item_id=item.id) }}">
+<table border="1" width="100%">
+    <tr>
+        <th>Selecionar</th>
+        <th>Descrição</th>
+        <th>Unidade</th>
+        <th>Valor</th>
+        <th>Município</th>
+        <th>Fornecedor</th>
+    </tr>
+    {% for r in resultados %}
+    <tr>
+        <td>
+            <input type="checkbox" name="selecionados" value="{{ r.rowid }}">
+        </td>
+        <td>{{ r.descricaoItem }}</td>
+        <td>{{ r.nomeUnidadeFornecimento }} {{ r.capacidadeUnidadeFornecimento }}</td>
+        <td>R$ {{ r.precoUnitario }}</td>
+        <td>{{ r.municipio }}</td>
+        <td>{{ r.nomeFornecedor }}</td>
+    </tr>
+    {% endfor %}
+</table>
+
+<td>
+    <div style="display: flex; gap: 5px;">
+        <a href="{{ url_for('visualizar_busca_precos', item_id=item.id) }}" 
+           class="btn-buscar" 
+           style="background: #667eea; color: white; padding: 5px 10px; 
+                  border-radius: 3px; text-decoration: none; font-size: 12px;">
+            🔍 Buscar
+        </a>
+        <form action="{{ url_for('excluir_item', item_id=item.id) }}" 
+              method="POST" style="display: inline;">
+            <button type="submit" class="btn-excluir" 
+                    onclick="return confirm('Excluir este item?')">
+                Excluir
+            </button>
+        </form>
+    </div>
+</td>
+
+<button type="submit">Salvar preços selecionados</button>
+</form>

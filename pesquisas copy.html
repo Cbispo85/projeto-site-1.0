@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1>Minhas Pesquisas</h1>
+
+{% if pesquisas %}
+<table>
+    <tr>
+        <th>ID</th>
+        <th>Nome</th>
+        <th>Data</th>
+        <th>Status</th>
+        <th>Ações</th>
+    </tr>
+
+    {% for p in pesquisas %}
+    <tr>
+        <td>{{ p.id }}</td>
+        <td>{{ p.nome }}</td>
+        <td>{{ p.data_criacao }}</td>
+        <td>{{ p.status }}</td>
+        <td>
+            <a class="btn" href="{{ url_for('ver_pesquisa', pesquisa_id=p.id) }}">
+                Abrir
+            </a>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+
+{% else %}
+<p>Nenhuma pesquisa cadastrada.</p>
+{% endif %}
+
+{% endblock %}

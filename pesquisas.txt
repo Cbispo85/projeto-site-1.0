@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Pesquisas</title>
+</head>
+<body>
+    <h1>Lista de Pesquisas</h1>
+
+    <ul>
+        {% for p in pesquisa %}
+            <li>{{ p }}</li>
+        {% endfor %}
+    </ul>
+
+</body>
+</html>

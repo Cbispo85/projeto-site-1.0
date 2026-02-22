@@ -1,0 +1,1773 @@
+<!-- <!-- <!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cotações do Item</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: #f5f5f5;
+        }
+        
+        .navbar {
+            background: white;
+            padding: 15px 30px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #333;
+        }
+        
+        .logo span {
+            color: #667eea;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+        
+        .nav-links a {
+            color: #666;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: #667eea;
+        }
+        
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .username {
+            color: #333;
+            font-weight: 500;
+        }
+        
+        .logout-btn {
+            background: #f44336;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            text-decoration: none;
+            font-size: 14px;
+        }
+        
+        .logout-btn:hover {
+            background: #d32f2f;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+        
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .header h1 {
+            color: #333;
+            font-size: 24px;
+        }
+        
+        .btn-voltar {
+            background: #6c757d;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 5px;
+            text-decoration: none;
+            transition: background 0.3s;
+        }
+        
+        .btn-voltar:hover {
+            background: #5a6268;
+        }
+        
+        .item-info {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .item-info h2 {
+            color: #333;
+            margin-bottom: 15px;
+        }
+        
+        .item-detalhes {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+        
+        .item-detalhe {
+            padding: 10px;
+            background: #f8f9fa;
+            border-radius: 5px;
+        }
+        
+        .item-detalhe .label {
+            font-size: 12px;
+            color: #666;
+            margin-bottom: 5px;
+        }
+        
+        .item-detalhe .value {
+            font-size: 18px;
+            font-weight: bold;
+            color: #333;
+        }
+        
+        .estatisticas {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .stat-card {
+            background: white;
+            border-radius: 10px;
+            padding: 15px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        
+        .stat-card .label {
+            color: #666;
+            font-size: 12px;
+            margin-bottom: 5px;
+        }
+        
+        .stat-card .valor {
+            color: #28a745;
+            font-size: 20px;
+            font-weight: bold;
+        }
+        
+        .cotacoes-card {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            overflow-x: auto;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        th {
+            background: #f8f9fa;
+            color: #333;
+            font-weight: 600;
+            padding: 12px;
+            text-align: left;
+            border-bottom: 2px solid #e1e1e1;
+        }
+        
+        td {
+            padding: 12px;
+            border-bottom: 1px solid #e1e1e1;
+            color: #666;
+        }
+        
+        tr:hover {
+            background: #f8f9fa;
+        }
+        
+        .valor-destaque {
+            color: #28a745;
+            font-weight: 600;
+        }
+        
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: #666;
+        }
+        
+        .empty-state h3 {
+            color: #333;
+            margin-bottom: 15px;
+        }
+        
+        @media (max-width: 768px) {
+            .estatisticas {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">Pesquisa<span>Preços</span></div>
+        <div class="nav-links">
+            <a href="{{ url_for('consulta_mercado') }}">Consulta</a>
+            <a href="{{ url_for('listar_pesquisas') }}">Minhas Pesquisas</a>
+        </div>
+        <div class="user-info">
+            <span class="username">👤 {{ session.username }}</span>
+            <a href="{{ url_for('logout') }}" class="logout-btn">Sair</a>
+        </div>
+    </nav>
+    
+    <div class="container">
+        <div class="header">
+            <h1>📊 Cotações do Item</h1>
+            <a href="{{ url_for('ver_pesquisa', pesquisa_id=pesquisa_id) }}" class="btn-voltar">← Voltar</a>
+        </div>
+        
+        <div class="item-info">
+            <h2>{{ item.descricao }}</h2>
+            <div class="item-detalhes">
+                <div class="item-detalhe">
+                    <div class="label">Quantidade</div>
+                    <div class="value">{{ item.quantidade }} {{ item.unidade }}</div>
+                </div>
+                <div class="item-detalhe">
+                    <div class="label">CATMAT</div>
+                    <div class="value">{{ item.catmat or '-' }}</div>
+                </div>
+                <div class="item-detalhe">
+                    <div class="label">Valor Referência</div>
+                    <div class="value">
+                        {% if item.valor_referencia %}
+                            R$ {{ "%.2f"|format(item.valor_referencia) }}
+                        {% else %}
+                            -
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        {% if estatisticas %}
+        <div class="estatisticas">
+            <div class="stat-card">
+                <div class="label">Total</div>
+                <div class="valor">{{ estatisticas.total }}</div>
+            </div>
+            <div class="stat-card">
+                <div class="label">Média</div>
+                <div class="valor">R$ {{ estatisticas.media }}</div>
+            </div>
+            <div class="stat-card">
+                <div class="label">Menor</div>
+                <div class="valor">R$ {{ estatisticas.menor }}</div>
+            </div>
+            <div class="stat-card">
+                <div class="label">Maior</div>
+                <div class="valor">R$ {{ estatisticas.maior }}</div>
+            </div>
+            <div class="stat-card">
+                <div class="label">Mediana</div>
+                <div class="valor">R$ {{ estatisticas.mediana }}</div>
+            </div>
+        </div>
+        {% endif %}
+        
+        <div class="cotacoes-card">
+            <h3 style="margin-bottom: 20px;">Lista de Cotações</h3>
+            
+            {% if cotacoes %}
+            <table>
+                <thead>
+                    <tr>
+                        <th>Valor (R$)</th>
+                        <th>Fornecedor</th>
+                        <th>Data</th>
+                        <th>Fonte</th>
+                        <th>Observações</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for cot in cotacoes %}
+                    <tr>
+                        <td class="valor-destaque">R$ {{ "%.2f"|format(cot.valor) }}</td>
+                        <td>{{ cot.fornecedor or '-' }}</td>
+                        <td>{{ cot.data_cotacao.strftime('%d/%m/%Y') if cot.data_cotacao else '-' }}</td>
+                        <td>{{ cot.fonte or '-' }}</td>
+                        <td>{{ cot.observacoes or '-' }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            {% else %}
+            <div class="empty-state">
+                <h3>Nenhuma cotação encontrada</h3>
+                <p>Este item ainda não possui cotações salvas.</p>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</body>
+</html>
+
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cotações do Item - {{ item.descricao[:30] }}</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: #f5f5f5;
+        }
+        
+        .navbar {
+            background: white;
+            padding: 15px 30px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #333;
+        }
+        
+        .logo span {
+            color: #667eea;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+        
+        .nav-links a {
+            color: #666;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: #667eea;
+        }
+        
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .username {
+            color: #333;
+            font-weight: 500;
+        }
+        
+        .logout-btn {
+            background: #f44336;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            text-decoration: none;
+            font-size: 14px;
+        }
+        
+        .logout-btn:hover {
+            background: #d32f2f;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+        
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .header h1 {
+            color: #333;
+            font-size: 24px;
+        }
+        
+        .btn-voltar {
+            background: #6c757d;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 5px;
+            text-decoration: none;
+            transition: background 0.3s;
+        }
+        
+        .btn-voltar:hover {
+            background: #5a6268;
+        }
+        
+        .item-info {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .item-info h2 {
+            color: #333;
+            margin-bottom: 15px;
+        }
+        
+        .item-detalhes {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+        
+        .item-detalhe {
+            padding: 10px;
+            background: #f8f9fa;
+            border-radius: 5px;
+        }
+        
+        .item-detalhe .label {
+            font-size: 12px;
+            color: #666;
+            margin-bottom: 5px;
+        }
+        
+        .item-detalhe .value {
+            font-size: 18px;
+            font-weight: bold;
+            color: #333;
+        }
+        
+        .estatisticas {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .stat-card {
+            background: white;
+            border-radius: 10px;
+            padding: 15px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            text-align: center;
+            transition: transform 0.3s;
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+        }
+        
+        .stat-card .label {
+            color: #666;
+            font-size: 12px;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .stat-card .valor {
+            color: #28a745;
+            font-size: 22px;
+            font-weight: bold;
+        }
+        
+        .stat-card .valor.total {
+            color: #6610f2;
+        }
+        
+        .cotacoes-card {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            overflow-x: auto;
+        }
+        
+        .cotacoes-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .cotacoes-header h3 {
+            color: #333;
+        }
+        
+        .total-badge {
+            background: #6610f2;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 14px;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        th {
+            background: #f8f9fa;
+            color: #333;
+            font-weight: 600;
+            padding: 12px;
+            text-align: left;
+            border-bottom: 2px solid #e1e1e1;
+            white-space: nowrap;
+        }
+        
+        td {
+            padding: 12px;
+            border-bottom: 1px solid #e1e1e1;
+            color: #666;
+        }
+        
+        tr:hover {
+            background: #f8f9fa;
+        }
+        
+        .valor-destaque {
+            color: #28a745;
+            font-weight: 600;
+        }
+        
+        .badge-uf {
+            display: inline-block;
+            background: #e9ecef;
+            color: #495057;
+            padding: 3px 8px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: bold;
+        }
+        
+        .badge-modalidade {
+            display: inline-block;
+            background: #cfe2ff;
+            color: #084298;
+            padding: 3px 8px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: bold;
+        }
+        
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: #666;
+        }
+        
+        .empty-state h3 {
+            color: #333;
+            margin-bottom: 15px;
+        }
+        
+        .empty-state-icon {
+            font-size: 48px;
+            margin-bottom: 20px;
+            color: #ccc;
+        }
+        
+        .info-tooltip {
+            color: #6c757d;
+            font-size: 11px;
+            margin-top: 5px;
+        }
+        
+        @media (max-width: 768px) {
+            .estatisticas {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            th, td {
+                font-size: 12px;
+                padding: 8px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">Pesquisa<span>Preços</span></div>
+        <div class="nav-links">
+            <a href="{{ url_for('consulta_mercado') }}">Consulta</a>
+            <a href="{{ url_for('listar_pesquisas') }}">Minhas Pesquisas</a>
+            <a href="{{ url_for('meus_alertas') }}">🔔 Meus Alertas</a>
+        </div>
+        <div class="user-info">
+            <span class="username">👤 {{ session.username }}</span>
+            <a href="{{ url_for('logout') }}" class="logout-btn">Sair</a>
+        </div>
+    </nav>
+    
+    <div class="container">
+        <div class="header">
+            <h1>📊 Cotações do Item</h1>
+            <a href="{{ url_for('ver_pesquisa', pesquisa_id=pesquisa_id) }}" class="btn-voltar">← Voltar</a>
+        </div>
+        
+        <div class="item-info">
+            <h2>{{ item.descricao }}</h2>
+            <div class="item-detalhes">
+                <div class="item-detalhe">
+                    <div class="label">Quantidade</div>
+                    <div class="value">{{ item.quantidade }} {{ item.unidade }}</div>
+                </div>
+                <div class="item-detalhe">
+                    <div class="label">CATMAT</div>
+                    <div class="value">{{ item.catmat or '-' }}</div>
+                </div>
+                <div class="item-detalhe">
+                    <div class="label">Valor Referência</div>
+                    <div class="value">
+                        {% if item.valor_referencia %}
+                            R$ {{ "%.2f"|format(item.valor_referencia) }}
+                        {% else %}
+                            -
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        {% if estatisticas %}
+        <div class="estatisticas">
+            <div class="stat-card">
+                <div class="label">Total</div>
+                <div class="valor total">{{ estatisticas.total }}</div>
+            </div>
+            <div class="stat-card">
+                <div class="label">Média</div>
+                <div class="valor">R$ {{ estatisticas.media }}</div>
+            </div>
+            <div class="stat-card">
+                <div class="label">Menor</div>
+                <div class="valor">R$ {{ estatisticas.menor }}</div>
+            </div>
+            <div class="stat-card">
+                <div class="label">Maior</div>
+                <div class="valor">R$ {{ estatisticas.maior }}</div>
+            </div>
+            <div class="stat-card">
+                <div class="label">Mediana</div>
+                <div class="valor">R$ {{ estatisticas.mediana }}</div>
+            </div>
+        </div>
+        {% endif %}
+        
+        <div class="cotacoes-card">
+            <div class="cotacoes-header">
+                <h3>📋 Lista de Cotações</h3>
+                {% if cotacoes %}
+                <span class="total-badge">{{ cotacoes|length }} registro(s)</span>
+                {% endif %}
+            </div>
+            
+            {% if cotacoes %}
+            <table>
+                <thead>
+                    <tr>
+                        <th>Valor (R$)</th>
+                        <th>Fornecedor</th>
+                        <th>Data da Compra</th>
+                        <th>UF</th>
+                        <th>Órgão</th>
+                        <th>Modalidade</th>
+                        <th>Fonte</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for cot in cotacoes %}
+                    <tr>
+                        <td class="valor-destaque">R$ {{ "%.2f"|format(cot.valor) }}</td>
+                        <td>{{ cot.fornecedor or '-' }}</td>
+                        <td>
+                            {% if cot.data_cotacao %}
+                                {{ cot.data_cotacao.strftime('%d/%m/%Y') }}
+                            {% else %}
+                                -
+                            {% endif %}
+                        </td>
+                        <td>
+                            {% if cot.uf and cot.uf != 'N/A' %}
+                                <span class="badge-uf">{{ cot.uf }}</span>
+                            {% else %}
+                                -
+                            {% endif %}
+                        </td>
+                        <td>{{ cot.orgao or '-' }}</td>
+                        <td>
+                            {% if cot.modalidade and cot.modalidade != 'N/A' %}
+                                <span class="badge-modalidade">{{ cot.modalidade }}</span>
+                            {% else %}
+                                -
+                            {% endif %}
+                        </td>
+                        <td>{{ cot.fonte or '-' }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            
+            <div class="info-tooltip">
+                💡 Dica: A UF e Modalidade são extraídas automaticamente das informações da compra.
+            </div>
+            {% else %}
+            <div class="empty-state">
+                <div class="empty-state-icon">📭</div>
+                <h3>Nenhuma cotação encontrada</h3>
+                <p>Este item ainda não possui cotações salvas.</p>
+                <p style="margin-top: 15px;">
+                    <a href="{{ url_for('consultar_precos_item', item_id=item.id) }}" 
+                       style="background: #17a2b8; color: white; padding: 10px 20px; border-radius: 5px; text-decoration: none;">
+                        🔍 Consultar Preços
+                    </a>
+                </p>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</body>
+</html>
+ <!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cotações do Item - {{ item.descricao[:30] }}</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: #f5f5f5;
+        }
+        
+        .navbar {
+            background: white;
+            padding: 15px 30px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #333;
+        }
+        
+        .logo span {
+            color: #667eea;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+        
+        .nav-links a {
+            color: #666;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: #667eea;
+        }
+        
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .username {
+            color: #333;
+            font-weight: 500;
+        }
+        
+        .logout-btn {
+            background: #f44336;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            text-decoration: none;
+            font-size: 14px;
+        }
+        
+        .logout-btn:hover {
+            background: #d32f2f;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+        
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .header h1 {
+            color: #333;
+            font-size: 24px;
+        }
+        
+        .btn-voltar {
+            background: #6c757d;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 5px;
+            text-decoration: none;
+            transition: background 0.3s;
+        }
+        
+        .btn-voltar:hover {
+            background: #5a6268;
+        }
+        
+        .item-info {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .item-info h2 {
+            color: #333;
+            margin-bottom: 15px;
+        }
+        
+        .item-detalhes {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+        
+        .item-detalhe {
+            padding: 10px;
+            background: #f8f9fa;
+            border-radius: 5px;
+        }
+        
+        .item-detalhe .label {
+            font-size: 12px;
+            color: #666;
+            margin-bottom: 5px;
+        }
+        
+        .item-detalhe .value {
+            font-size: 18px;
+            font-weight: bold;
+            color: #333;
+        }
+        
+        .estatisticas {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .stat-card {
+            background: white;
+            border-radius: 10px;
+            padding: 15px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            text-align: center;
+            transition: transform 0.3s;
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+        }
+        
+        .stat-card .label {
+            color: #666;
+            font-size: 12px;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .stat-card .valor {
+            color: #28a745;
+            font-size: 22px;
+            font-weight: bold;
+        }
+        
+        .stat-card .valor.total {
+            color: #6610f2;
+        }
+        
+        .cotacoes-card {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            overflow-x: auto;
+        }
+        
+        .cotacoes-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .cotacoes-header h3 {
+            color: #333;
+        }
+        
+        .total-badge {
+            background: #6610f2;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 14px;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+        }
+        
+        th {
+            background: #f8f9fa;
+            color: #333;
+            font-weight: 600;
+            padding: 12px;
+            text-align: left;
+            border-bottom: 2px solid #e1e1e1;
+            white-space: nowrap;
+        }
+        
+        td {
+            padding: 10px;
+            border-bottom: 1px solid #e1e1e1;
+            color: #666;
+            white-space: nowrap;
+        }
+        
+        tr:hover {
+            background: #f8f9fa;
+        }
+        
+        .valor-destaque {
+            color: #28a745;
+            font-weight: 600;
+        }
+        
+        .badge-uf {
+            display: inline-block;
+            background: #28a745;
+            color: white;
+            padding: 3px 8px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: bold;
+        }
+        
+        .badge-uasg {
+            display: inline-block;
+            background: #17a2b8;
+            color: white;
+            padding: 3px 8px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: bold;
+        }
+        
+        .badge-modalidade {
+            display: inline-block;
+            background: #6610f2;
+            color: white;
+            padding: 3px 8px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: bold;
+        }
+        
+        .badge-mod-num {
+            display: inline-block;
+            background: #fd7e14;
+            color: white;
+            padding: 3px 8px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: bold;
+        }
+        
+        .badge-proc {
+            display: inline-block;
+            background: #6f42c1;
+            color: white;
+            padding: 3px 8px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: bold;
+        }
+        
+        .badge-ano {
+            display: inline-block;
+            background: #20c997;
+            color: white;
+            padding: 3px 8px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: bold;
+        }
+        
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: #666;
+        }
+        
+        .empty-state h3 {
+            color: #333;
+            margin-bottom: 15px;
+        }
+        
+        .empty-state-icon {
+            font-size: 48px;
+            margin-bottom: 20px;
+            color: #ccc;
+        }
+        
+        .info-tooltip {
+            color: #6c757d;
+            font-size: 11px;
+            margin-top: 15px;
+            text-align: center;
+            font-style: italic;
+        }
+        
+        @media (max-width: 768px) {
+            .estatisticas {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">Pesquisa<span>Preços</span></div>
+        <div class="nav-links">
+            <a href="{{ url_for('consulta_mercado') }}">Consulta</a>
+            <a href="{{ url_for('listar_pesquisas') }}">Minhas Pesquisas</a>
+            <a href="{{ url_for('meus_alertas') }}">🔔 Meus Alertas</a>
+        </div>
+        <div class="user-info">
+            <span class="username">👤 {{ session.username }}</span>
+            <a href="{{ url_for('logout') }}" class="logout-btn">Sair</a>
+        </div>
+    </nav>
+    
+    <div class="container">
+        <div class="header">
+            <h1>📊 Cotações do Item</h1>
+            <a href="{{ url_for('ver_pesquisa', pesquisa_id=pesquisa_id) }}" class="btn-voltar">← Voltar</a>
+        </div>
+        
+        <div class="item-info">
+            <h2>{{ item.descricao }}</h2>
+            <div class="item-detalhes">
+                <div class="item-detalhe">
+                    <div class="label">Quantidade</div>
+                    <div class="value">{{ item.quantidade }} {{ item.unidade }}</div>
+                </div>
+                <div class="item-detalhe">
+                    <div class="label">CATMAT</div>
+                    <div class="value">{{ item.catmat or '-' }}</div>
+                </div>
+                <div class="item-detalhe">
+                    <div class="label">Valor Referência</div>
+                    <div class="value">
+                        {% if item.valor_referencia %}
+                            R$ {{ "%.2f"|format(item.valor_referencia) }}
+                        {% else %}
+                            -
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        {% if estatisticas %}
+        <div class="estatisticas">
+            <div class="stat-card">
+                <div class="label">Total</div>
+                <div class="valor total">{{ estatisticas.total }}</div>
+            </div>
+            <div class="stat-card">
+                <div class="label">Média</div>
+                <div class="valor">R$ {{ estatisticas.media }}</div>
+            </div>
+            <div class="stat-card">
+                <div class="label">Menor</div>
+                <div class="valor">R$ {{ estatisticas.menor }}</div>
+            </div>
+            <div class="stat-card">
+                <div class="label">Maior</div>
+                <div class="valor">R$ {{ estatisticas.maior }}</div>
+            </div>
+            <div class="stat-card">
+                <div class="label">Mediana</div>
+                <div class="valor">R$ {{ estatisticas.mediana }}</div>
+            </div>
+        </div>
+        {% endif %}
+        
+        <div class="cotacoes-card">
+            <div class="cotacoes-header">
+                <h3>📋 Lista de Cotações</h3>
+                {% if cotacoes %}
+                <span class="total-badge">{{ cotacoes|length }} registro(s)</span>
+                {% endif %}
+            </div>
+            
+            {% if cotacoes %}
+            <div style="overflow-x: auto;">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Valor (R$)</th>
+                            <th>Fornecedor</th>
+                            <th>Data</th>
+                            <th>UF</th>
+                            <th>Município</th>
+                            <th>Órgão</th>
+                            <th>UASG</th>
+                            <th>Modalidade</th>
+                            <th>Mod Nº</th>
+                            <th>Proc Nº</th>
+                            <th>Ano</th>
+                            <th>Fonte</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for cot in cotacoes %}
+                        <tr>
+                            <td class="valor-destaque">R$ {{ "%.2f"|format(cot.valor) }}</td>
+                            <td>{{ cot.fornecedor or '-' }}</td>
+                            <td>{{ cot.data_cotacao.strftime('%d/%m/%Y') if cot.data_cotacao else '-' }}</td>
+                            <td>
+                                {% if cot.uf and cot.uf != 'N/A' %}
+                                    <span class="badge-uf">{{ cot.uf }}</span>
+                                {% else %}
+                                    -
+                                {% endif %}
+                            </td>
+                            <td>{{ cot.municipio or '-' }}</td>
+                            <td>{{ cot.orgao or '-' }}</td>
+                            <td>
+                                {% if cot.uasg and cot.uasg != 'N/A' %}
+                                    <span class="badge-uasg">{{ cot.uasg }}</span>
+                                {% else %}
+                                    -
+                                {% endif %}
+                            </td>
+                            <td>
+                                {% if cot.modalidade and cot.modalidade != 'N/A' %}
+                                    <span class="badge-modalidade">{{ cot.modalidade }}</span>
+                                {% else %}
+                                    -
+                                {% endif %}
+                            </td>
+                            <td>
+                                {% if cot.modalidade_numero and cot.modalidade_numero != 'N/A' %}
+                                    <span class="badge-mod-num">{{ cot.modalidade_numero }}</span>
+                                {% else %}
+                                    -
+                                {% endif %}
+                            </td>
+                            <td>
+                                {% if cot.numero_processo and cot.numero_processo != 'N/A' %}
+                                    <span class="badge-proc">{{ cot.numero_processo }}</span>
+                                {% else %}
+                                    -
+                                {% endif %}
+                            </td>
+                            <td>
+                                {% if cot.ano and cot.ano != 'N/A' %}
+                                    <span class="badge-ano">{{ cot.ano }}</span>
+                                {% else %}
+                                    -
+                                {% endif %}
+                            </td>
+                            <td>{{ cot.fonte or '-' }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            
+            <div class="info-tooltip">
+                💡 Dica: UASG, Modalidade, Número do Processo e Ano são extraídos do ID da compra.
+            </div>
+            {% else %}
+            <div class="empty-state">
+                <div class="empty-state-icon">📭</div>
+                <h3>Nenhuma cotação encontrada</h3>
+                <p>Este item ainda não possui cotações salvas.</p>
+                <p style="margin-top: 15px;">
+                    <a href="{{ url_for('consultar_precos_item', item_id=item.id) }}" 
+                       style="background: #17a2b8; color: white; padding: 10px 20px; border-radius: 5px; text-decoration: none;">
+                        🔍 Consultar Preços
+                    </a>
+                </p>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</body>
+</html> -->
+
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cotações do Item - {{ item.descricao[:30] }}</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: #f5f5f5;
+        }
+        
+        .navbar {
+            background: white;
+            padding: 15px 30px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #333;
+        }
+        
+        .logo span {
+            color: #667eea;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+        
+        .nav-links a {
+            color: #666;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: #667eea;
+        }
+        
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .username {
+            color: #333;
+            font-weight: 500;
+        }
+        
+        .logout-btn {
+            background: #f44336;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            text-decoration: none;
+            font-size: 14px;
+        }
+        
+        .logout-btn:hover {
+            background: #d32f2f;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+        
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .header h1 {
+            color: #333;
+            font-size: 24px;
+        }
+        
+        .btn-voltar {
+            background: #6c757d;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 5px;
+            text-decoration: none;
+            transition: background 0.3s;
+        }
+        
+        .btn-voltar:hover {
+            background: #5a6268;
+        }
+        
+        .item-info {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .item-info h2 {
+            color: #333;
+            margin-bottom: 15px;
+        }
+        
+        .item-detalhes {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+        
+        .item-detalhe {
+            padding: 10px;
+            background: #f8f9fa;
+            border-radius: 5px;
+        }
+        
+        .item-detalhe .label {
+            font-size: 12px;
+            color: #666;
+            margin-bottom: 5px;
+        }
+        
+        .item-detalhe .value {
+            font-size: 18px;
+            font-weight: bold;
+            color: #333;
+        }
+        
+        .estatisticas {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .stat-card {
+            background: white;
+            border-radius: 10px;
+            padding: 15px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            text-align: center;
+            transition: transform 0.3s;
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+        }
+        
+        .stat-card .label {
+            color: #666;
+            font-size: 12px;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .stat-card .valor {
+            color: #28a745;
+            font-size: 22px;
+            font-weight: bold;
+        }
+        
+        .stat-card .valor.total {
+            color: #6610f2;
+        }
+        
+        .cotacoes-card {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            overflow-x: auto;
+        }
+        
+        .cotacoes-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .cotacoes-header h3 {
+            color: #333;
+        }
+        
+        .total-badge {
+            background: #6610f2;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 14px;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+        }
+        
+        th {
+            background: #f8f9fa;
+            color: #333;
+            font-weight: 600;
+            padding: 12px 8px;
+            text-align: left;
+            border-bottom: 2px solid #e1e1e1;
+            white-space: nowrap;
+        }
+        
+        td {
+            padding: 10px 8px;
+            border-bottom: 1px solid #e1e1e1;
+            color: #666;
+            white-space: nowrap;
+        }
+        
+        tr:hover {
+            background: #f8f9fa;
+        }
+        
+        .valor-destaque {
+            color: #28a745;
+            font-weight: 600;
+        }
+        
+        .badge-uf {
+            display: inline-block;
+            background: #28a745;
+            color: white;
+            padding: 3px 8px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: bold;
+        }
+        
+        .badge-uasg {
+            display: inline-block;
+            background: #17a2b8;
+            color: white;
+            padding: 3px 8px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: bold;
+        }
+        
+        .badge-modalidade {
+            display: inline-block;
+            background: #6610f2;
+            color: white;
+            padding: 3px 8px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: bold;
+        }
+        
+        .badge-mod-num {
+            display: inline-block;
+            background: #fd7e14;
+            color: white;
+            padding: 3px 8px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: bold;
+        }
+        
+        .badge-compra {
+            display: inline-block;
+            background: #20c997;
+            color: white;
+            padding: 3px 8px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: bold;
+            font-family: monospace;
+        }
+        
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: #666;
+        }
+        
+        .empty-state h3 {
+            color: #333;
+            margin-bottom: 15px;
+        }
+        
+        .empty-state-icon {
+            font-size: 48px;
+            margin-bottom: 20px;
+            color: #ccc;
+        }
+        
+        .info-tooltip {
+            color: #6c757d;
+            font-size: 11px;
+            margin-top: 15px;
+            text-align: center;
+            font-style: italic;
+        }
+        
+        @media (max-width: 768px) {
+            .estatisticas {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">Pesquisa<span>Preços</span></div>
+        <div class="nav-links">
+            <a href="{{ url_for('consulta_mercado') }}">Consulta</a>
+            <a href="{{ url_for('listar_pesquisas') }}">Minhas Pesquisas</a>
+            <a href="{{ url_for('meus_alertas') }}">🔔 Meus Alertas</a>
+        </div>
+        <div class="user-info">
+            <span class="username">👤 {{ session.username }}</span>
+            <a href="{{ url_for('logout') }}" class="logout-btn">Sair</a>
+        </div>
+    </nav>
+    
+    <div class="container">
+        <div class="header">
+            <h1>📊 Cotações do Item</h1>
+            <a href="{{ url_for('ver_pesquisa', pesquisa_id=pesquisa_id) }}" class="btn-voltar">← Voltar</a>
+        </div>
+        
+        <div class="item-info">
+            <h2>{{ item.descricao }}</h2>
+            <div class="item-detalhes">
+                <div class="item-detalhe">
+                    <div class="label">Quantidade</div>
+                    <div class="value">{{ item.quantidade }} {{ item.unidade }}</div>
+                </div>
+                <div class="item-detalhe">
+                    <div class="label">CATMAT</div>
+                    <div class="value">{{ item.catmat or '-' }}</div>
+                </div>
+                <div class="item-detalhe">
+                    <div class="label">Valor Referência</div>
+                    <div class="value">
+                        {% if item.valor_referencia %}
+                            R$ {{ "%.2f"|format(item.valor_referencia) }}
+                        {% else %}
+                            -
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        {% if estatisticas %}
+        <div class="estatisticas">
+            <div class="stat-card">
+                <div class="label">Total</div>
+                <div class="valor total">{{ estatisticas.total }}</div>
+            </div>
+            <div class="stat-card">
+                <div class="label">Média</div>
+                <div class="valor">R$ {{ estatisticas.media }}</div>
+            </div>
+            <div class="stat-card">
+                <div class="label">Menor</div>
+                <div class="valor">R$ {{ estatisticas.menor }}</div>
+            </div>
+            <div class="stat-card">
+                <div class="label">Maior</div>
+                <div class="valor">R$ {{ estatisticas.maior }}</div>
+            </div>
+            <div class="stat-card">
+                <div class="label">Mediana</div>
+                <div class="valor">R$ {{ estatisticas.mediana }}</div>
+            </div>
+        </div>
+        {% endif %}
+        
+        <div class="cotacoes-card">
+            <div class="cotacoes-header">
+                <h3>📋 Lista de Cotações</h3>
+                {% if cotacoes %}
+                <span class="total-badge">{{ cotacoes|length }} registro(s)</span>
+                {% endif %}
+            </div>
+            
+            {% if cotacoes %}
+            <div style="overflow-x: auto;">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Valor (R$)</th>
+                            <th>Fornecedor</th>
+                            <th>Data</th>
+                            <th>UF</th>
+                            <th>Município</th>
+                            <th>Órgão</th>
+                            <th>UASG</th>
+                            <th>Modalidade</th>
+                            <th>Nº da Compra</th>
+                            <th>Fonte</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for cot in cotacoes %}
+                        <tr>
+                            <td class="valor-destaque">R$ {{ "%.2f"|format(cot.valor) }}</td>
+                            <td>{{ cot.fornecedor or '-' }}</td>
+                            <td>{{ cot.data_cotacao.strftime('%d/%m/%Y') if cot.data_cotacao else '-' }}</td>
+                            <td>
+                                {% if cot.uf and cot.uf != 'N/A' %}
+                                    <span class="badge-uf">{{ cot.uf }}</span>
+                                {% else %}
+                                    -
+                                {% endif %}
+                            </td>
+                            <td>{{ cot.municipio or '-' }}</td>
+                            <td>{{ cot.orgao or '-' }}</td>
+                            <td>
+                                {% if cot.uasg and cot.uasg != 'N/A' %}
+                                    <span class="badge-uasg">{{ cot.uasg }}</span>
+                                {% else %}
+                                    -
+                                {% endif %}
+                            </td>
+                            <td>
+                                {% if cot.modalidade and cot.modalidade != 'N/A' %}
+                                    <span class="badge-modalidade">{{ cot.modalidade }}</span>
+                                {% else %}
+                                    -
+                                {% endif %}
+                            </td>
+                            <td>
+                                {% if cot.numero_processo and cot.numero_processo != 'N/A' and cot.ano and cot.ano != 'N/A' %}
+                                    <span class="badge-compra">{{ cot.numero_processo }}/{{ cot.ano }}</span>
+                                {% elif cot.numero_processo and cot.numero_processo != 'N/A' %}
+                                    <span class="badge-compra">{{ cot.numero_processo }}</span>
+                                {% else %}
+                                    -
+                                {% endif %}
+                            </td>
+                            <td>{{ cot.fonte or '-' }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            
+            <div class="info-tooltip">
+                💡 Dica: UASG, Modalidade e Nº da Compra são extraídos do ID da compra.
+            </div>
+            {% else %}
+            <div class="empty-state">
+                <div class="empty-state-icon">📭</div>
+                <h3>Nenhuma cotação encontrada</h3>
+                <p>Este item ainda não possui cotações salvas.</p>
+                <p style="margin-top: 15px;">
+                    <a href="{{ url_for('consultar_precos_item', item_id=item.id) }}" 
+                       style="background: #17a2b8; color: white; padding: 10px 20px; border-radius: 5px; text-decoration: none;">
+                        🔍 Consultar Preços
+                    </a>
+                </p>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</body>
+</html>

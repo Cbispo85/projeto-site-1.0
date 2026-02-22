@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="utf-8">
+    <title>{% block title %}Sistema de Pesquisa de Preços{% endblock %}</title>
+</head>
+<body>
+
+<header>
+    <h2>Sistema de Pesquisa de Preços – Licitações</h2>
+    <nav>
+        <a href="{{ url_for('pesquisa') }}">🔍 Nova Pesquisa</a> |
+        <a href="{{ url_for('listar_pesquisas') }}">📂 Pesquisas Salvas</a>
+    </nav>
+    <hr>
+</header>
+
+{% block content %}{% endblock %}
+
+<footer>
+    <hr>
+    <small>Sistema de Pesquisa de Preços – Lei 14.133/2021</small>
+</footer>
+
+</body>
+</html>

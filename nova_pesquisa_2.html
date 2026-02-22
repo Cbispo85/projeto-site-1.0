@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1>Nova Pesquisa</h1>
+
+<form method="post">
+    <label>Nome da Pesquisa:</label><br><br>
+    <input type="text" name="nome" required style="width:300px"><br><br>
+    <button class="btn" type="submit">Criar Pesquisa</button>
+</form>
+
+{% endblock %}

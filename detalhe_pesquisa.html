@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block title %}Detalhe da Pesquisa{% endblock %}
+
+{% block content %}
+
+<h3>{{ pesquisa.titulo }}</h3>
+<p><strong>Data:</strong> {{ pesquisa.data_criacao }}</p>
+
+<table border="1" cellpadding="5" cellspacing="0">
+    <tr>
+        <th>Descrição</th>
+        <th>Unidade</th>
+        <th>Valor (R$)</th>
+        <th>Fonte</th>
+    </tr>
+
+    {% for i in itens %}
+    <tr>
+        <td>{{ i.descricao }}</td>
+        <td>{{ i.unidade }}</td>
+        <td>{{ "%.2f"|format(i.valor_unitario|float) }}</td>
+        <td>{{ i.fonte }}</td>
+    </tr>
+    {% endfor %}
+</table>
+
+<h4>Estatísticas</h4>
+<ul>
+    <li>Média: R$ {{ estatisticas.media }}</li>
+    <li>Mediana: R$ {{ estatisticas.mediana }}</li>
+    <li>Menor preço: R$ {{ estatisticas.menor }}</li>
+</ul>
+
+<hr>
+
+<a href="{{ url_for('gerar_pdf', id=pesquisa.id) }}">
+    📄 Gerar PDF Oficial
+</a>
+
+{% endblock %}
